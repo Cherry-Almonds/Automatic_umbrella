@@ -90,7 +90,7 @@ if(typeof window!=='undefined'){window.fetch=f;
 return f})();
 </script><script>let D=null,tab='practice',Q=[],i=0,show=false,korean=false,total=0,edit=null,filter='',hint=0,cur=null,need={},msg='',run=0,stats={n:0,a:0,m:0};
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-async function api(p,b){const r=await fetch(p,b?{method:'POST',body:JSON.stringify(b)}:{});D=await r.json()}
+async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'X-KR':'1'},body:JSON.stringify(b)}:{});D=await r.json()}
 function queue(extra){const live=D.phrases.filter(p=>!p.retired),due=live.filter(p=>!p.new&&p.due<=D.today),nw=live.filter(p=>p.new),weak=live.filter(p=>!p.new&&(p.miss>0||p.box<=1));
  Q=extra?(weak.length>2?weak.slice(0,8):nw.length?nw.slice(0,D.newN):[...live].sort(()=>Math.random()-.5).slice(0,8)):due.concat(nw.slice(0,D.newN));
  cur=null;begin()}
@@ -106,9 +106,10 @@ function chunks(p){const k=p.ko.replace(/[?,]/g,'').split(' '),r=p.rom.split(' '
 const ORDER=[['Arriving','Arriving'],['Seating','Getting seated'],['Ordering','Ordering food'],['Drinks','Drinks'],['Asking','Asking about the meal'],['Meal','During the meal'],['Check','The check'],['To-go','To-go orders'],['Waiter','Answering the waiter'],['Quick','Quick answers']];
 function secs(){const live=D.phrases.filter(p=>!p.retired),ks=[...new Set(live.map(p=>p.stage))],o=ORDER.filter(s=>ks.includes(s[0]));return o.concat(ks.filter(k=>!ORDER.some(s=>s[0]==k)).map(k=>[k,k]))}
 function section(k){Q=D.phrases.filter(p=>!p.retired&&p.stage==k);cur=k;tab='practice';begin();draw()}
+function sectionAt(j){section(secs()[j][0])}
 function side(){const live=D.phrases.filter(p=>!p.retired),due=live.filter(p=>!p.new&&p.due<=D.today).length;
  let h=`<button class="sb ${tab=='practice'&&!cur?'on':''}" onclick="tab='practice';queue();draw()">Daily review<span class="tag">${due} due</span></button><div class="sbh">Scenes</div><button class="sb ${tab=='dinner'&&dn&&dn.name=='dinner'?'on':''}" onclick="dinner('dinner')">Sit-down dinner</button><button class="sb ${tab=='dinner'&&dn&&dn.name=='takeout'?'on':''}" onclick="dinner('takeout')">Takeout</button><div class="sbh">Lessons</div>`;
- secs().forEach(([k,n],j)=>{const L=live.filter(p=>p.stage==k);h+=`<button class="sb ${tab=='practice'&&cur==k?'on':''}" onclick="section('${k}')"><span>${j+1}. ${E(n)}</span><span class="tag">${L.filter(p=>!p.new&&p.box>=3).length}/${L.length}</span></button>`});return h}
+ secs().forEach(([k,n],j)=>{const L=live.filter(p=>p.stage==k);h+=`<button class="sb ${tab=='practice'&&cur==k?'on':''}" onclick="sectionAt(${j})"><span>${j+1}. ${E(n)}</span><span class="tag">${L.filter(p=>!p.new&&p.box>=3).length}/${L.length}</span></button>`});return h}
 let dn=null;
 function pick(v){const w=v.map(x=>x.stat[0]?1+4*x.stat[1]/x.stat[0]:2);let r=Math.random()*w.reduce((a,b)=>a+b),j=0;for(;j<w.length-1;j++){r-=w[j];if(r<=0)break}return v[j]}
 async function dinner(name){const S=await (await fetch('/api/scene?name='+name)).json();dn={name,S:S.map(pick),i:0,hint:0,show:false,mean:false,hd:false,tries:0,res:[]};tab='dinner';draw()}
@@ -128,7 +129,7 @@ function dinnerView(){let h=nav();
   :`<div class="row"><button onclick="dn.hint++;dn.hd=true;if(dn.hint>2)dn.show=true;draw()">${dn.hint?'More help':'Hint'}</button><button class="p" onclick="dn.show=true;draw()">Reveal</button></div>`)}
 function nav(){return `<nav><h1>식당 한국어</h1><button class="${tab=='practice'?'on':''}" onclick="tab='practice';draw()">Practice</button><button class="${tab=='manage'?'on':''}" onclick="tab='manage';load()">Manage</button></nav>`}
 function practice(){let h=nav();
- if(i>=Q.length&&cur){const S=secs(),j=S.findIndex(s=>s[0]==cur),nx=S[j+1];return h+`<div class="card"><p class="en">${E(S[j][1])} complete.</p><p>${stats.n} clean, ${stats.a} close, ${stats.m} missed.</p><div class="row"><button onclick="section('${cur}')">Run it again</button>${nx?`<button class="p" onclick="section('${E(nx[0])}')">Next: ${E(nx[1])}</button>`:''}</div></div>`}
+ if(i>=Q.length&&cur){const S=secs(),j=S.findIndex(s=>s[0]==cur),nx=S[j+1];return h+`<div class="card"><p class="en">${E(S[j][1])} complete.</p><p>${stats.n} clean, ${stats.a} close, ${stats.m} missed.</p><div class="row"><button onclick="sectionAt(${j})">Run it again</button>${nx?`<button class="p" onclick="sectionAt(${j+1})">Next: ${E(nx[1])}</button>`:''}</div></div>`}
  if(i>=Q.length){const w=D.phrases.filter(p=>!p.retired&&!p.new&&(p.miss>0||p.box<=1)).length;
   return h+`<div class="card"><p class="en">${total?'Session done.':'Nothing due right now.'}</p>${total?`<p>${stats.n} clean, ${stats.a} close, ${stats.m} missed.</p>`:''}<p class="mut">Pace adapts to your results: ${D.newN} new phrases per session. ${w} phrase${w==1?'':'s'} worth another pass.</p><button class="p" onclick="queue(true);draw()">${w>2?'Practice weak spots':'Practice more'}</button></div>`}
  const p=Q[i],seen=show||korean,tough=p.miss>=2;
@@ -147,7 +148,7 @@ function manage(){const st=[...new Set(D.phrases.map(p=>p.stage))];let h=nav();
  const L=D.phrases.filter(p=>!filter||p.stage==filter),mast=L.filter(p=>p.box>=5&&!p.retired).length;
  if(mast)h+=`<p class="mut master">${mast} phrase${mast>1?'s are':' is'} fully learned. Retire them to keep practice focused.</p>`;
  L.forEach(p=>{const j=D.phrases.indexOf(p);h+=`<div class="item ${p.retired?'r':''}"><div><b>${E(p.ko)}</b> <span class="tag">${E(p.rom)}</span><br><span class="mut">${E(p.en)}</span><br><span class="tag">${E(p.stage)} · ${p.new?'new':'level '+p.box+' of 5'}${p.miss>=3?' · tricky':''}${p.hs>=2?' · needs hints':''}${p.retired?' · retired':''}</span></div><button onclick="edit=D.phrases[${j}].id;draw()">Edit</button><button onclick="ret(${j})">${p.retired?'Restore':'Retire'}</button><button onclick="del(${j})">Delete</button></div>`});
- return h+'<div class="card"><b>Backup</b><p class="mut">Progress lives on this phone only. Copy a backup now and then and keep it in Notes. Version 5b55449.</p><div class="row"><button onclick="krBackup()">Copy backup</button><button onclick="krRestore()">Restore</button></div></div>'}
+ return h+'<div class="card"><b>Backup</b><p class="mut">Progress lives on this phone only. Copy a backup now and then and keep it in Notes. Version 4b6a276.</p><div class="row"><button onclick="krBackup()">Copy backup</button><button onclick="krRestore()">Restore</button></div></div>'}
 async function saveF(){const g=n=>document.getElementById('f'+n).value;if(!g(1).trim()||!g(2).trim())return alert('Korean and English are required.');
  await api('/api/save',{id:edit==='new'?'':edit,stage:g(0)||'General',ko:g(1),en:g(2),alt:g(3),tip:g(4)});edit=null;draw()}
 async function ret(j){const p=D.phrases[j];await api('/api/retire',{id:p.id,on:!p.retired});draw()}
