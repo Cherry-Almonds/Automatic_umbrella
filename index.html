@@ -3,27 +3,43 @@
 <style>
 :root{--bg:#f6f3ee;--card:#fff;--ink:#222;--mut:#76706a;--line:#e6dfd5;--acc:#2f4fb3;--on:#fff;--ok:#2a8f62;--mid:#c98a14;--bad:#c94545;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#171614;--card:#211f1c;--ink:#f1ede6;--mut:#a39d93;--line:#37332e;--acc:#8aa4ff;--on:#10131f;--ok:#4cc38a;--mid:#eeb24a;--bad:#ff7d7d;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-.wrap{max-width:880px;margin:0 auto;display:flex;gap:20px;padding:20px 16px 60px;align-items:flex-start}
-aside{width:220px;flex:none;position:sticky;top:16px;display:flex;flex-direction:column;gap:6px}main{flex:1;min-width:0;max-width:560px}
-.sb{text-align:left;display:flex;justify-content:space-between;gap:8px;width:100%}.sb.on{background:var(--acc);color:var(--on);border-color:var(--acc)}.sb.on .tag{color:inherit}
-.sbh{font-size:.8rem;color:var(--mut);margin:10px 4px 2px;text-transform:uppercase;letter-spacing:.05em}
-@media(max-width:720px){.wrap{flex-direction:column}aside{width:100%;position:static;flex-direction:row;overflow-x:auto}.sb{white-space:nowrap;width:auto}.sbh{display:none}}
-nav{display:flex;gap:8px;margin-bottom:16px;align-items:center}nav h1{font-size:1.1rem;margin:0 auto 0 0}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px}
-button.p{background:var(--acc);color:var(--on);border-color:var(--acc)}button.on{border-color:var(--acc);color:var(--acc)}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overscroll-behavior:none}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;touch-action:manipulation}
+button.p{background:var(--acc);color:var(--on);border-color:var(--acc)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 20px;margin-bottom:14px}
-.tip{color:var(--mut);font-size:.92rem;margin:0 0 14px;border-left:3px solid var(--mid);padding-left:10px}
-.en{font-size:1.35rem;font-weight:600;margin:0 0 18px}.ko{font-size:2.3rem;font-weight:700;line-height:1.3;word-break:keep-all}
-.rom{font-size:1.2rem;color:var(--acc);margin-top:4px}.alt{color:var(--mut);margin-top:12px;font-size:.95rem}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>button{flex:1}.mut{color:var(--mut);font-size:.9rem}
-.msg{color:var(--ok);font-size:.95rem;margin:0 0 10px;min-height:1.4em}.bub{max-width:88%;padding:10px 14px;border-radius:14px;margin:0 0 8px;background:var(--card);border:1px solid var(--line)}.bub.me{margin-left:auto;background:var(--acc);color:var(--on);border-color:var(--acc)}.bub .rom{font-size:1rem}.bar{height:6px;background:var(--line);border-radius:6px;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--acc);border-radius:6px}
-.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.item>div{flex:1;min-width:0}.item.r{opacity:.55}
-.item button{padding:5px 9px;font-size:.85rem}.tag{font-size:.8rem;color:var(--mut)}.master{color:var(--ok)}
-input,select{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin:3px 0 9px}
-.pill{font-size:.85rem;padding:5px 10px}.opt{display:block;width:100%;text-align:left;margin:0 0 8px}.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.bad{border-color:var(--bad);color:var(--bad)}
-.nar{text-align:center;color:var(--mut);font-size:.85rem;margin:6px 0 10px}.kk{font-size:1.15rem;font-weight:600}.en2{color:inherit;opacity:.8;font-size:.9rem}.bub.me .rom{color:inherit;opacity:.9}.dots{letter-spacing:3px;color:var(--mut)}body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}button{touch-action:manipulation}</style></head><body><div class="wrap"><aside id="s"></aside><main id="m"></main></div><script>const krRomanize=(()=>{
+input,select{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin:3px 0 8px}
+#app{display:flex;flex-direction:column;height:100dvh;max-width:640px;margin:0 auto}
+#hd{flex:none;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px}#hd h1{font-size:1.1rem;margin:0}#hd button{padding:6px 12px}.sp{flex:1}
+main{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 14px}
+.scr{display:flex;flex-direction:column;flex:1;min-height:0}.bd{flex:1;overflow-y:auto;min-height:0;padding-bottom:8px}
+.act{flex:none;display:flex;gap:8px;padding:8px 0 calc(12px + env(safe-area-inset-bottom))}.act>button{flex:1}.act.col{flex-direction:column}
+#co{max-height:44dvh;overflow-y:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.tip{color:var(--mut);font-size:.85rem;margin:0 0 8px;border-left:3px solid var(--mid);padding-left:8px}
+.en{font-size:1.2rem;font-weight:600;margin:0 0 10px}.ko{font-size:clamp(1.6rem,7vw,2.2rem);font-weight:700;line-height:1.3;word-break:keep-all}
+.rom{font-size:1.05rem;color:var(--acc);margin-top:2px}.alt{color:var(--mut);margin-top:8px;font-size:.9rem}
+.mut{color:var(--mut)}.sm{font-size:.85rem}.msg{color:var(--ok);font-size:.9rem;margin:2px 0 6px;min-height:1.3em}
+.bar{height:5px;background:var(--line);border-radius:5px;margin:0 0 6px}.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .3s}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chip{font-size:.8rem;padding:3px 9px;margin:6px 6px 0 0;border-radius:999px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 8px}.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.bad{border-color:var(--bad);color:var(--bad)}
+.orow{margin:0 0 8px}.orow .opt{margin:0}.lsn{display:flex;justify-content:space-between;align-items:center;gap:10px}.mbar{width:64px;height:5px;background:var(--line);border-radius:5px;flex:none}.mbar i{display:block;height:100%;background:var(--ok);border-radius:5px}
+.sbh{font-size:.75rem;color:var(--mut);margin:12px 4px 6px;text-transform:uppercase;letter-spacing:.05em}
+.item{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.item>div{flex:1;min-width:0}.item.r{opacity:.55}.item button{padding:4px 8px;font-size:.8rem}.tag{font-size:.8rem;color:var(--mut)}
+.bub{max-width:88%;padding:9px 13px;border-radius:16px 16px 16px 4px;margin:0 0 8px;background:var(--card);border:1px solid var(--line)}
+.bub.me{margin-left:auto;background:var(--acc);color:var(--on);border-color:var(--acc);border-radius:16px 16px 4px 16px}.bub.me .rom{color:inherit;opacity:.9}.bub .chip{color:inherit}
+.kk{font-size:1.1rem;font-weight:600}.en2{opacity:.8;font-size:.9rem}.nar{text-align:center;color:var(--mut);font-size:.85rem;margin:6px 0 10px}
+.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mut);margin:0 2px;animation:dot 1.1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.in{animation:pop .22s ease-out both}
+@media(prefers-reduced-motion:reduce){.in,.dots i{animation:none}.bar i{transition:none}}
+.back{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:5}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:88dvh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;z-index:6;animation:pop .2s ease-out}
+.seg{display:flex;gap:6px;margin:4px 0 10px}.seg button{padding:6px 14px}.seg button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}.chk{display:flex;gap:10px;align-items:center;margin:10px 0}.chk input{width:auto;margin:0}
+@media(max-height:700px){.card{padding:10px 14px}.en{margin-bottom:6px}.prev{display:none}}
+</style></head><body><div id="app"><header id="hd"></header><main id="m"></main></div><div id="sh"></div><script>const krRomanize=(()=>{
 const L="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ",V="ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ",T=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
 const zip=(k,v)=>Object.fromEntries([...k].map((c,i)=>[c,v.split(' ')[i]]));
 const INIT=zip(L,"g kk n d tt r m b pp s ss  j jj ch k t p h"),VOW=zip(V,"a ae ya yae eo e yeo ye o wa wae oe yo u wo we wi yu eu ui i");
@@ -94,13 +110,21 @@ if(typeof window!=='undefined'){window.fetch=f;
   PR=Object.assign({r:[],h:[]},pr);if(o.S)seen=o.S;SV('kr-phr',PH);SV('kr-prog',PR);merge();alert('Restored.');load()}catch(e){alert('That did not look like a backup.')}};
  try{navigator.storage.persist()}catch(e){}}
 return f})();
-</script><script>let D=null,tab='practice',Q=[],i=0,show=false,korean=false,total=0,edit=null,filter='',hint=0,cur=null,need={},msg='',run=0,stats={n:0,a:0,m:0};
+</script><script>let D=null,tab='home',Q=[],i=0,show=false,total=0,edit=null,filter='',hint=0,cur=null,need={},msg='',run=0,intro={},reps=0,note=true,stats={n:0,a:0,m:0},sheet=false,dn=null,qz=null,CH=null,ch=null,LINES=null,skip=null;
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'X-KR':'1'},body:JSON.stringify(b)}:{});D=await r.json()}
-function queue(extra){const live=D.phrases.filter(p=>!p.retired),due=live.filter(p=>!p.new&&p.due<=D.today),nw=live.filter(p=>p.new),weak=live.filter(p=>!p.new&&(p.miss>0||p.box<=1));
- Q=extra?(weak.length>2?weak.slice(0,8):nw.length?nw.slice(0,D.newN):[...live].sort(()=>Math.random()-.5).slice(0,8)):due.concat(nw.slice(0,D.newN));
- cur=null;begin()}
+async function api(p,b){const r=await fetch(p,b?{method:'POST',body:JSON.stringify(b)}:{});D=await r.json()}
+const $=id=>document.getElementById(id),X=()=>D.x||{},goal=()=>X().goal||10,shuf=a=>[...a].sort(()=>Math.random()-.5);
+const showRom=()=>X().rom!==false,showEn=()=>X().eng!==false;
+async function setX(o){await api('/api/meta',{x:{...X(),...o},touch:0});draw()}
+const animOn=()=>!(typeof matchMedia=='function'&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+const scr=(b,a)=>`<div class="scr"><div class="bd">${b}</div>${a?`<div class="act">${a}</div>`:''}</div>`;
+const ORDER=[['Arriving','Arriving'],['Seating','Getting seated'],['Menu','Menu words'],['Ordering','Ordering food'],['Drinks','Drinks'],['Asking','Asking about the meal'],['Meal','During the meal'],['Check','The check'],['To-go','To-go orders'],['Waiter','Answering the waiter'],['Quick','Quick answers']];
+function secs(){const live=D.phrases.filter(p=>!p.retired),ks=[...new Set(live.map(p=>p.stage))],o=ORDER.filter(s=>ks.includes(s[0]));return o.concat(ks.filter(k=>!ORDER.some(s=>s[0]==k)).map(k=>[k,k]))}
+const lname=k=>(secs().find(s=>s[0]==k)||[0,k])[1],goHome=()=>{tab='home';cur=null;sheet=false;draw()};
 function begin(){total=Q.length;i=0;show=false;hint=0;need={};msg='';run=0;intro={};reps=0;stats={n:0,a:0,m:0}}
+function review(){Q=D.phrases.filter(p=>!p.retired&&!p.new&&p.due<=D.today);cur=null;tab='practice';begin();draw()}
+function section(k){Q=D.phrases.filter(p=>!p.retired&&p.stage==k);cur=k;tab='practice';begin();draw()}
+const sectionAt=j=>section(secs()[j][0]);
 async function grade(g){const p=Q[i];await api('/api/grade',{id:p.id,g,hint:hint>0});
  if(g==0){need[p.id]=2;stats.m++;run=0;Q.splice(Math.min(i+4,Q.length),0,p);msg='Missing is how it sticks. This one comes back in a few cards.'}
  else{g==2?stats.n++:stats.a++;run=g==2?run+1:0;
@@ -108,109 +132,93 @@ async function grade(g){const p=Q[i];await api('/api/grade',{id:p.id,g,hint:hint
   else msg=g==1?'Close. It will come back tomorrow for another look.':run>=5?run+' in a row. Keep going.':run>=3?'Three clean in a row.':'Nice.'}
  i++;show=false;hint=0;draw()}
 const mask=p=>p.ko.replace(/[?,]/g,'').split(' ').map(w=>w[0]+'○'.repeat(w.length-1)).join(' ');
-function chunks(p){const k=p.ko.replace(/[?,]/g,'').split(' '),r=p.rom.split(' ');if(k.length<2||k.length!=r.length)return '';let o=[];for(let j=k.length-1;j>=0;j--)o.push(k.slice(j).join(' ')+'  ('+r.slice(j).join(' ')+')');return `<div class="alt">Build it from the end, saying each line aloud:<br>${o.map(E).join('<br>')}</div>`}
-let testMode=false,intro={},reps=0,note=true,LINES=null,qz=null,CH=null,ch=null,showEn=true;
-const goal=()=>(D.x&&D.x.goal)||10,shuf=a=>[...a].sort(()=>Math.random()-.5),crom=k=>typeof krRomanize=='function'?krRomanize(k):'';
-const sleep=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion:reduce)').matches?0:ms));
-async function saveX(x,t){await api('/api/meta',{x,touch:t||0})}
-async function goalCycle(){const g=[5,10,15,20];await saveX({...(D.x||{}),goal:g[(g.indexOf(goal())+1)%4]});draw()}
-function banner(){return D.added&&note?`<div class="card"><b>${D.added} new phrase${D.added==1?'':'s'} added.</b> Press Start here to learn them.<div class="row" style="margin-top:10px"><button onclick="note=false;draw()">Dismiss</button></div></div>`:''}
-function startInfo(){const live=D.phrases.filter(p=>!p.retired),due=live.filter(p=>!p.new&&p.due<=D.today).length;
- if(due)return {t:due+' to review',go:()=>{tab='practice';queue();draw()}};
- const s=secs().find(([k])=>live.some(p=>p.stage==k&&(p.new||p.box<3)));
- if(s)return {t:s[1]+', '+live.filter(p=>p.stage==s[0]&&(p.new||p.box<3)).length+' to learn',go:()=>section(s[0],true)};
- return {t:'a scene',go:()=>dinner(Math.random()<.5?'dinner':'takeout')}}
-function startHere(){startInfo().go()}
-function introCard(p){return `<div class="mut">New phrase · ${E(p.stage)}</div><div class="card">${p.tip?`<p class="tip">${E(p.tip)}</p>`:''}<p class="en">${E(p.en)}</p><div class="ko" lang="ko" lang="ko">${E(p.ko)}</div><div class="rom">${E(p.rom)}</div>${p.alts.length?`<div class="alt">Also OK: ${p.alts.map(a=>E(a.ko)+' ('+E(a.rom)+')').join(' · ')}</div>`:''}${chunks(p)}</div><p class="mut">Say it aloud a few times, slowly. Next you will try it from memory.</p><div class="row"><button onclick="reps++;draw()">Said it aloud (${reps}/3)</button><button class="${reps>=3?'p':''}" onclick="intro[Q[i].id]=1;reps=0;draw()">Continue</button></div>`}
+function banner(){return D.added&&note?`<div class="card"><b>${D.added} new phrase${D.added==1?'':'s'} added.</b> Look for them in the lessons.<div style="margin-top:8px"><button onclick="note=false;draw()">Dismiss</button></div></div>`:''}
+function home(){const live=D.phrases.filter(p=>!p.retired),due=live.filter(p=>!p.new&&p.due<=D.today).length;
+ return scr((due?`<div class="card row2"><b>${due} to review</b><button class="p" onclick="review()">Review</button></div>`:'')+banner()+`<div class="sbh">Lessons</div>`
+  +secs().map(([k,n],j)=>{const L=live.filter(p=>p.stage==k),l=L.filter(p=>!p.new&&p.box>=3).length;return `<button class="opt lsn" onclick="sectionAt(${j})"><span><b>${j+1}. ${E(n)}</b><br><span class="mut sm">${l} of ${L.length} learned</span></span><span class="mbar"><i style="width:${L.length?l/L.length*100:0}%"></i></span></button>`}).join('')
+  +`<div class="sbh">Practice</div><button class="opt" onclick="dinner('dinner')"><b>Sit-down dinner</b><br><span class="mut sm">Arrive, order, eat and pay</span></button><button class="opt" onclick="dinner('takeout')"><b>Takeout</b><br><span class="mut sm">Order to go, pay first, pick up</span></button><button class="opt" onclick="chatMenu()"><b>Text chat</b><br><span class="mut sm">Reply to the server by choosing</span></button><button class="opt" onclick="quiz()"><b>Meaning check</b><br><span class="mut sm">What did the server say?</span></button>`)}
+function practice(){
+ if(i>=Q.length){const S=secs(),j=S.findIndex(s=>s[0]==cur),nx=cur?S[j+1]:null;
+  return scr(`<div class="card"><p class="en">${cur?E(lname(cur))+' complete.':'Review done.'}</p>${total?`<p>${stats.n} clean, ${stats.a} close, ${stats.m} missed.</p>`:''}</div>`,
+   cur?`<button onclick="sectionAt(${j})">Run it again</button>${nx?`<button class="p" onclick="sectionAt(${j+1})">Next: ${E(nx[1])}</button>`:`<button class="p" onclick="goHome()">Done</button>`}`:`<button class="p" onclick="goHome()">Done</button>`)}
+ const p=Q[i];
+ if(p.new&&!intro[p.id])return scr(`<p class="msg">${E(msg)}</p><div class="mut sm">New phrase</div><div class="card">${p.tip?`<p class="tip">${E(p.tip)}</p>`:''}<p class="en">${E(p.en)}</p><div class="ko" lang="ko">${E(p.ko)}</div><div class="rom">${E(p.rom)}</div></div><p class="mut sm">Say it aloud a few times, slowly. Next you will try it from memory.</p>`,
+  `<button onclick="reps++;draw()">Said it aloud (${reps}/3)</button><button class="${reps>=3?'p':''}" onclick="intro[Q[i].id]=1;reps=0;draw()">Continue</button>`);
+ const rom=showRom()||hint>1,body=show?`<div class="ko" lang="ko">${E(p.ko)}</div>`+(rom?`<div class="rom">${E(p.rom)}</div>`:''):hint==1?`<div class="ko">${E(mask(p))}</div>`:hint==2?`<div class="ko">${E(mask(p))}</div><div class="rom">${E(p.rom)}</div>`:`<p class="mut sm">Say it out loud, then reveal.</p>`;
+ return scr(`<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><div class="mut sm">${cur?E(lname(cur))+' · ':''}${Math.min(i+1,Q.length)} of ${Q.length}</div><p class="msg">${E(msg)}</p><div class="card">${p.tip?`<p class="tip">${E(p.tip)}</p>`:''}<p class="en">${E(p.en)}</p>${body}</div>`+(show&&hint?'<p class="mut sm">Hint used, so this counts as Almost at best.</p>':''),
+  show?`<button onclick="grade(0)">Again</button><button onclick="grade(1)">Almost</button>${hint?'':'<button class="p" onclick="grade(2)">Nailed it</button>'}`:`<button onclick="hint++;if(hint>2)show=true;draw()">${hint?'More help':'Hint'}</button><button class="p" onclick="show=true;draw()">Reveal</button>`)}
+function pick(v){const w=v.map(x=>x.stat[0]?1+4*x.stat[1]/x.stat[0]:2);let r=Math.random()*w.reduce((a,b)=>a+b),j=0;for(;j<w.length-1;j++){r-=w[j];if(r<=0)break}return v[j]}
+async function dinner(name){const S=await (await fetch('/api/scene?name='+name)).json();dn={name,S:S.map(pick),i:0,hint:0,show:false,me:false,hd:false,tries:0,res:[],msg:''};tab='dinner';draw()}
+function dnGrade(g){const s=dn.S[dn.i];if(g==0){dn.tries++;dn.hint=0;dn.show=false;dn.msg='Try that line again.';return draw()}
+ api('/api/scene',{k:s.goal+'|'+s.ans[0].ko,ko:s.ans[0].ko,bad:dn.tries?2:dn.hd?1:0});dn.res.push({s,g:dn.hd?Math.min(g,1):g,tries:dn.tries});dn.i++;dn.hint=0;dn.show=false;dn.me=false;dn.hd=false;dn.tries=0;dn.msg='';draw()}
+function dinnerView(){
+ if(dn.i>=dn.S.length){const c=dn.res.filter(r=>r.g==2&&!r.tries).length,w=dn.res.filter(r=>r.g<2||r.tries);
+  return scr(`<div class="card"><p class="en">${dn.name=='takeout'?'Takeout':'Dinner'} complete.</p><p>${c} of ${dn.S.length} lines clean on the first try, no hints.</p>${w.length?'<p class="mut sm">Worth another look:</p>'+w.map(r=>`<div class="alt">${E(r.s.goal)}: <b>${E(r.s.ans[0].ko)}</b> (${E(r.s.ans[0].rom)})</div>`).join(''):''}</div>`,`<button onclick="goHome()">Done</button><button class="p" onclick="dinner('${dn.name}')">Run another</button>`)}
+ const s=dn.S[dn.i],a=s.ans[0],last=dn.res.slice(-1)[0],rom=showRom()||dn.hint>1;
+ let b=`<div class="bar"><i style="width:${dn.i/dn.S.length*100}%"></i></div>`+(last?`<div class="prev">${last.s.w?`<div class="bub">${E(last.s.w.ko)}</div>`:''}<div class="bub me">${E(last.s.ans[0].ko)}</div></div>`:'');
+ if(s.w)b+=`<div class="bub"><b class="kk" lang="ko">${E(s.w.ko)}</b>${showRom()?`<br><span class="rom">${E(s.w.rom)}</span>`:''}${showEn()||dn.me?`<br><span class="en2">${E(s.w.en)}</span>`:`<br><button class="chip" onclick="dn.me=true;draw()">meaning</button>`}</div>`;
+ const body=dn.show?`<div class="ko" lang="ko">${E(a.ko)}</div>`+(rom?`<div class="rom">${E(a.rom)}</div>`:''):dn.hint==1?`<div class="ko">${E(mask(a))}</div>`:dn.hint==2?`<div class="ko">${E(mask(a))}</div><div class="rom">${E(a.rom)}</div>`:`<p class="mut sm">Say your reply out loud, then reveal.</p>`;
+ b+=`<p class="msg">${E(dn.msg)}</p><div class="card"><div class="mut sm">Your turn</div><p class="en">${E(s.goal)}</p>${body}</div>`+(dn.show&&dn.hd?'<p class="mut sm">Hint used, so this counts as Almost at best.</p>':'');
+ return scr(b,dn.show?`<button onclick="dnGrade(0)">Again</button><button onclick="dnGrade(1)">Almost</button>${dn.hd?'':'<button class="p" onclick="dnGrade(2)">Nailed it</button>'}`:`<button onclick="dn.hint++;dn.hd=true;if(dn.hint>2)dn.show=true;draw()">${dn.hint?'More help':'Hint'}</button><button class="p" onclick="dn.show=true;draw()">Reveal</button>`)}
 async function lines(){if(LINES)return LINES;const m=new Map();for(const n of ['dinner','takeout'])(await (await fetch('/api/scene?name='+n)).json()).forEach(st=>st.forEach(v=>{if(v.w)m.set(v.w.ko,v.w)}));return LINES=[...m.values()]}
-async function quiz(){const L=await lines(),st=(D.x&&D.x.q)||{},w=L.map(l=>{const s=st[l.ko]||[0,0];return s[0]?1+3*s[1]/s[0]:2}),pool=L.map((l,j)=>j),pk=[];
+async function quiz(){const L=await lines(),st=X().q||{},w=L.map(l=>{const s=st[l.ko]||[0,0];return s[0]?1+3*s[1]/s[0]:2}),pool=L.map((l,j)=>j),pk=[];
  while(pk.length<6&&pool.length){let r=Math.random()*pool.reduce((a,j)=>a+w[j],0),k=0;for(;k<pool.length-1;k++){r-=w[pool[k]];if(r<=0)break}pk.push(pool.splice(k,1)[0])}
  qz={items:pk.map(j=>({l:L[j],opts:shuf([L[j],...shuf(L.filter(o=>o.en!=L[j].en)).slice(0,3)])})),i:0,ok:0,sel:null,bad:[]};tab='quiz';draw()}
 async function qpick(j){const it=qz.items[qz.i],good=it.opts[j]===it.l;qz.sel=j;if(good)qz.ok++;else qz.bad.push(it.l);draw();
- const x={...(D.x||{})},q={...(x.q||{})},s=[...(q[it.l.ko]||[0,0])];s[0]++;if(!good)s[1]++;q[it.l.ko]=s;x.q=q;await saveX(x,1)}
-function quizView(){let h=nav();if(!qz)return h;
- if(qz.i>=qz.items.length)return h+`<div class="card"><p class="en">Meaning check done.</p><p>${qz.ok} of ${qz.items.length} right.</p>${qz.bad.length?'<p class="mut">Review these:</p>'+qz.bad.map(l=>`<div class="alt"><b>${E(l.ko)}</b> (${E(l.rom)}): ${E(l.en)}</div>`).join(''):''}<div class="row" style="margin-top:14px"><button class="p" onclick="quiz()">Another round</button></div></div>`;
+ const x={...X()},q={...(x.q||{})},s=[...(q[it.l.ko]||[0,0])];s[0]++;if(!good)s[1]++;q[it.l.ko]=s;x.q=q;await api('/api/meta',{x,touch:1})}
+function quizView(){
+ if(qz.i>=qz.items.length)return scr(`<div class="card"><p class="en">Meaning check done.</p><p>${qz.ok} of ${qz.items.length} right.</p>${qz.bad.length?'<p class="mut sm">Review these:</p>'+qz.bad.map(l=>`<div class="alt"><b>${E(l.ko)}</b> (${E(l.rom)}): ${E(l.en)}</div>`).join(''):''}</div>`,`<button onclick="goHome()">Done</button><button class="p" onclick="quiz()">Another round</button>`);
  const it=qz.items[qz.i],l=it.l;
- h+=`<div class="bar"><i style="width:${qz.i/qz.items.length*100}%"></i></div><div class="card"><div class="mut">What did the server say?</div><div class="ko" lang="ko" lang="ko">${E(l.ko)}</div><div class="rom">${E(l.rom)}</div></div>`;
- h+=it.opts.map((o,j)=>`<button class="opt ${qz.sel==null?'':o===l?'ok':j==qz.sel?'bad':''}" ${qz.sel!=null?'disabled':''} onclick="qpick(${j})">${E(o.en)}</button>`).join('');
- return h+(qz.sel!=null?`<div class="row" style="margin-top:10px"><button class="p" onclick="qz.i++;qz.sel=null;draw()">Next</button></div>`:'')}
+ return scr(`<div class="bar"><i style="width:${qz.i/qz.items.length*100}%"></i></div><div class="card"><div class="mut sm">What did the server say?</div><div class="ko" lang="ko">${E(l.ko)}</div>${showRom()?`<div class="rom">${E(l.rom)}</div>`:''}</div>`
+  +it.opts.map((o,j)=>`<button class="opt ${qz.sel==null?'':o===l?'ok':j==qz.sel?'bad':''}" ${qz.sel!=null?'disabled':''} onclick="qpick(${j})">${E(o.en)}</button>`).join(''),
+  qz.sel!=null?`<button class="p" onclick="qz.i++;qz.sel=null;draw()">Next</button>`:'')}
+const typeMs=ko=>animOn()?(ko?Math.min(1600,450+28*ko.length):350):0;
+const sleep=ms=>new Promise(r=>{if(!ms)return r();const t=setTimeout(r,ms);skip=()=>{clearTimeout(t);r()}});
+function scrollEnd(){const c=$('cl');if(c&&c.scrollTo)c.scrollTo({top:c.scrollHeight,behavior:animOn()?'smooth':'auto'})}
+function typing(on){if(ch)ch.typing=on;const t=$('ty');if(t)t.innerHTML=on?'<div class="bub"><span class="dots"><i></i><i></i><i></i></span></div>':'';if(on)scrollEnd()}
+function bubHtml(m,j,an){if(m.who=='n')return `<div class="nar${an?' in':''}">${E(m.en)}</div>`;const es=showEn()||m.re;
+ return `<div class="bub${m.who=='me'?' me':''}${an?' in':''}"><span class="kk" lang="ko">${E(m.ko)}</span>${showRom()?`<br><span class="rom">${E(m.rom)}</span>`:''}${es?`<br><span class="en2">${E(m.en)}</span>`:m.who=='p'?`<br><button class="chip" onclick="chatRv(${j})">meaning</button>`:''}</div>`}
+function addBub(m){const c=$('cm');if(c){c.insertAdjacentHTML('beforeend',bubHtml(m,ch.log.length-1,animOn()));scrollEnd()}}
+function chatRv(j){ch.log[j].re=true;const c=$('cm');if(c)c.innerHTML=ch.log.map((m,k)=>bubHtml(m,k,false)).join('')}
+function optsHtml(){return ch.opts.map((o,j)=>{const es=showEn()||(ch.ro[j]||{}).e;
+ return `<div class="orow in"><button class="opt" onclick="chatPick(${j})"><span class="kk" lang="ko">${E(o[0])}</span>${showRom()?`<br><span class="rom">${E(o[4])}</span>`:''}${es?`<br><span class="mut sm">${E(o[1])}</span>`:''}</button>${es?'':`<button class="chip" onclick="chatRo(${j})">meaning</button>`}</div>`}).join('')}
+function chatRo(j){ch.ro[j]={e:true};ch.hints.add(ch.opts[j][0]);setOpts()}
+function endHtml(){const h=ch.hints.size;return `<div class="card"><p class="en">Chat complete.</p><p>${ch.turns} replies, ${ch.slips} slip${ch.slips==1?'':'s'}${h?`, ${h} peek${h==1?'':'s'} at the meaning`:''}.</p><div class="row2"><button onclick="goHome()">Done</button><button class="p" onclick="chatStart(${CH.indexOf(ch.sc)})">Play again</button></div></div>`}
+function setOpts(){const o=$('co');if(o)o.innerHTML=ch.opts?optsHtml():ch.done?endHtml():''}
 async function chatMenu(){CH=await (await fetch('/api/chat')).json();ch=null;tab='chat';draw()}
-async function chatStart(j){const sc=CH[j];ch={sc,log:[],opts:null,typing:false,slips:0,turns:0,done:false,cur:sc.start,tok:Math.random()};tab='chat';draw();await chatNode(sc.start,ch.tok)}
-function bottom(){draw();try{scrollTo(0,1e6)}catch(e){}}
-async function chatNode(id,tok,ls){const n=ch.sc.nodes[id];ch.cur=id;ch.opts=null;ch.typing=true;draw();
- for(const [ko,en,rom] of (ls||n.p)){await sleep(ko?800:400);if(!ch||ch.tok!=tok)return;ch.log.push({who:ko?'p':'n',ko,en,rom});bottom()}
- await sleep(250);if(!ch||ch.tok!=tok)return;ch.typing=false;
- if(!n.o.length){ch.done=true;bottom();saveX({...(D.x||{})},ch.turns);return}
- ch.opts=shuf(n.o);bottom()}
-async function chatPick(j){const o=ch.opts[j],tok=ch.tok;ch.turns++;ch.log.push({who:'me',ko:o[0],en:o[1],rom:o[4]});ch.opts=null;bottom();
- if(o[3]===0){ch.slips++;const ko='네? 다시 말씀해 주세요.';return chatNode(ch.cur,tok,[[ko,'Sorry? Please say that again.',crom(ko)]])}
+async function chatStart(j){const sc=CH[j];ch={sc,log:[],opts:null,ro:{},hints:new Set(),typing:false,slips:0,turns:0,done:false,cur:sc.start,tok:Math.random()};tab='chat';draw();await chatNode(sc.start,ch.tok)}
+async function chatNode(id,tok,ls){const n=ch.sc.nodes[id];ch.cur=id;ch.opts=null;setOpts();
+ for(const [ko,en,rom] of (ls||n.p)){if(ko)typing(true);await sleep(typeMs(ko));if(!ch||ch.tok!=tok)return;typing(false);const m={who:ko?'p':'n',ko,en,rom};ch.log.push(m);addBub(m);await sleep(animOn()?220:0);if(!ch||ch.tok!=tok)return}
+ if(!n.o.length){ch.done=true;setOpts();scrollEnd();chatSave();return}
+ ch.opts=shuf(n.o);ch.ro={};setOpts();scrollEnd()}
+async function chatSave(){const q={...(X().q||{})};ch.log.forEach(m=>{if(m.who=='p'){const s=[...(q[m.ko]||[0,0])];s[0]++;if(m.re)s[1]++;q[m.ko]=s}});
+ for(const ko of ch.hints)await api('/api/scene',{k:'chat|'+ko,ko,bad:1});await api('/api/meta',{x:{...X(),q},touch:ch.turns});if(tab=='home')draw();else $('hd').innerHTML=hdr()}
+async function chatPick(j){const o=ch.opts[j],tok=ch.tok,m={who:'me',ko:o[0],en:o[1],rom:o[4]};ch.turns++;ch.log.push(m);addBub(m);ch.opts=null;setOpts();
+ if(o[3]===0){ch.slips++;const ko='네? 다시 말씀해 주세요.';return chatNode(ch.cur,tok,[[ko,'Sorry? Please say that again.',typeof krRomanize=='function'?krRomanize(ko):'']])}
  const nx=o[2].split('|');await chatNode(nx[Math.floor(Math.random()*nx.length)],tok)}
-const enToggle=()=>`<label class="mut"><input type="checkbox" style="width:auto;margin:0 6px 0 0" ${showEn?'checked':''} onchange="showEn=this.checked;draw()">Show English</label>`;
-function chatView(){let h=nav();
- if(!ch)return h+`<div class="card"><p class="en">Text chat</p><p class="mut">Read each message, say your reply aloud, then tap it. The conversation follows your choices.</p>${enToggle()}</div>`+CH.map((s,j)=>`<button class="opt" onclick="chatStart(${j})"><b>${E(s.title)}</b><br><span class="mut">${E(s.intro)}</span></button>`).join('');
- h+=`<div class="row" style="margin-bottom:10px;align-items:center"><button style="flex:none" onclick="ch=null;draw()">Back</button><b style="flex:1">${E(ch.sc.title)}</b></div>${enToggle()}`;
- h+=ch.log.map(m=>m.who=='n'?`<div class="nar">${E(m.en)}</div>`:`<div class="bub ${m.who=='me'?'me':''}"><span class="kk" lang="ko">${E(m.ko)}</span><br><span class="rom">${E(m.rom)}</span>${showEn?`<br><span class="en2">${E(m.en)}</span>`:''}</div>`).join('');
- if(ch.typing)h+='<div class="bub"><span class="dots">• • •</span></div>';
- if(ch.opts)h+=`<p class="mut">Say your reply aloud, then tap it.</p>`+ch.opts.map((o,j)=>`<button class="opt" onclick="chatPick(${j})"><span class="kk" lang="ko">${E(o[0])}</span><br><span class="rom">${E(o[4])}</span>${showEn?`<br><span class="mut">${E(o[1])}</span>`:''}</button>`).join('');
- if(ch.done)h+=`<div class="card"><p class="en">Chat complete.</p><p>${ch.turns} replies, ${ch.slips} slip${ch.slips==1?'':'s'}.</p><div class="row"><button class="p" onclick="chatStart(${CH.indexOf(ch.sc)})">Play again</button><button onclick="ch=null;draw()">Other scenarios</button></div></div>`;
- return h}
-const ORDER=[['Arriving','Arriving'],['Seating','Getting seated'],['Menu','Menu words'],['Ordering','Ordering food'],['Drinks','Drinks'],['Asking','Asking about the meal'],['Meal','During the meal'],['Check','The check'],['To-go','To-go orders'],['Waiter','Answering the waiter'],['Quick','Quick answers']];
-function secs(){const live=D.phrases.filter(p=>!p.retired),ks=[...new Set(live.map(p=>p.stage))],o=ORDER.filter(s=>ks.includes(s[0]));return o.concat(ks.filter(k=>!ORDER.some(s=>s[0]==k)).map(k=>[k,k]))}
-function section(k,nw){Q=D.phrases.filter(p=>!p.retired&&p.stage==k&&(!nw||p.new||p.box<3));cur=k;tab='practice';begin();draw()}
-function sectionAt(j){section(secs()[j][0])}
-function side(){const live=D.phrases.filter(p=>!p.retired),due=live.filter(p=>!p.new&&p.due<=D.today).length;
- const on=t=>tab==t?'on':'',sc=n=>tab=='dinner'&&dn&&dn.name==n?'on':'';
- let h=`<button class="sb p" onclick="startHere()"><span>Start here</span></button><div class="mut" style="margin:0 4px 6px;font-size:.85rem">Next: ${E(startInfo().t)}</div>`
- +`<button class="sb ${tab=='practice'&&!cur?'on':''}" onclick="tab='practice';queue();draw()">Daily review<span class="tag">${due} due</span></button>`
- +`<button class="sb ${on('quiz')}" onclick="quiz()">Meaning check</button>`
- +`<div class="sbh">Scenes</div><button class="sb ${sc('dinner')}" onclick="dinner('dinner')">Sit-down dinner</button><button class="sb ${sc('takeout')}" onclick="dinner('takeout')">Takeout</button><button class="sb ${on('chat')}" onclick="chatMenu()">Text chat</button>`
- +`<label class="mut" style="margin:2px 4px;font-size:.85rem"><input type="checkbox" style="width:auto;margin:0 6px 0 0" ${testMode?'checked':''} onchange="testMode=this.checked;draw()">No-hints test mode (dinner and takeout)</label><div class="sbh">Lessons</div>`;
- secs().forEach(([k,n],j)=>{const L=live.filter(p=>p.stage==k);h+=`<button class="sb ${tab=='practice'&&cur==k?'on':''}" onclick="sectionAt(${j})"><span>${j+1}. ${E(n)}</span><span class="tag">${L.filter(p=>!p.new&&p.box>=3).length}/${L.length}</span></button>`});return h}
-let dn=null;
-function pick(v){const w=v.map(x=>x.stat[0]?1+4*x.stat[1]/x.stat[0]:2);let r=Math.random()*w.reduce((a,b)=>a+b),j=0;for(;j<w.length-1;j++){r-=w[j];if(r<=0)break}return v[j]}
-async function dinner(name){const S=await (await fetch('/api/scene?name='+name)).json();dn={name,S:S.map(pick),i:0,hint:0,show:false,mean:false,hd:false,tries:0,res:[]};tab='dinner';draw()}
-function dnGrade(g){const s=dn.S[dn.i];if(g==0){dn.tries++;dn.hint=0;dn.show=false;dn.msg='Try that line again.';return draw()}
- api('/api/scene',{k:s.goal+'|'+s.ans[0].ko,ko:s.ans[0].ko,bad:dn.tries?2:dn.hd?1:0});dn.res.push({s,g:dn.hd?Math.min(g,1):g,tries:dn.tries});dn.i++;dn.hint=0;dn.show=false;dn.mean=false;dn.hd=false;dn.tries=0;dn.msg='';draw()}
-function dinnerView(){let h=nav();
- if(dn.i>=dn.S.length){const c=dn.res.filter(r=>r.g==2&&!r.tries).length,w=dn.res.filter(r=>r.g<2||r.tries);
-  return h+`<div class="card"><p class="en">${dn.name=='takeout'?'Takeout':'Dinner'} complete.</p><p>${c} of ${dn.S.length} lines clean on the first try, no hints.</p>${testMode?`<p><b>${c*100/dn.S.length>=80?'Test passed.':'Not yet. Aim for 80% clean.'}</b></p>`:''}${w.length?'<p class="mut">Worth another look:</p>'+w.map(r=>`<div class="alt">${E(r.s.goal)}: <b>${E(r.s.ans[0].ko)}</b> (${E(r.s.ans[0].rom)})</div>`).join(''):''}<div class="row" style="margin-top:14px"><button class="p" onclick="dinner('${dn.name}')">Run another</button></div></div>`}
- const s=dn.S[dn.i],a=s.ans[0];
- h+=`<div class="bar"><i style="width:${dn.i/dn.S.length*100}%"></i></div>`;
- dn.res.slice(-2).forEach(r=>{if(r.s.w)h+=`<div class="bub">${E(r.s.w.ko)}</div>`;h+=`<div class="bub me">${E(r.s.ans[0].ko)}</div>`});
- if(s.w)h+=`<div class="bub"><b>${E(s.w.ko)}</b><br><span class="rom">${E(s.w.rom)}</span><br>${dn.mean?`<span class="mut">${E(s.w.en)}</span>`:`<button onclick="dn.mean=true;draw()" style="padding:3px 8px;font-size:.85rem;margin-top:6px">What does it mean?</button>`}</div>`;
- const body=dn.show?`<div class="ko" lang="ko">${E(a.ko)}</div><div class="rom">${E(a.rom)}</div>`+(s.ans.length>1?`<div class="alt">Also OK: ${s.ans.slice(1).map(x=>E(x.ko)+' ('+E(x.rom)+')').join(' · ')}</div>`:'')+(dn.hint>1||dn.tries>1?chunks(a):'')
-  :dn.hint==1?`<div class="ko" lang="ko">${E(mask(a))}</div>`:dn.hint==2?`<div class="ko" lang="ko">${E(mask(a))}</div><div class="rom">${E(a.rom)}</div>`:`<p class="mut">Say your reply out loud, then reveal.</p>`;
- h+=`<p class="msg">${E(dn.msg||'')}</p><div class="card"><div class="mut">Your turn</div><p class="en">${E(s.goal)}</p>${body}</div>`;
- return h+(dn.show?`${dn.hd?'<p class="mut">Hint used, so this counts as Almost at best.</p>':''}<div class="row"><button onclick="dnGrade(0)">Again</button><button onclick="dnGrade(1)">Almost</button>${dn.hd?'':'<button class="p" onclick="dnGrade(2)">Nailed it</button>'}</div>`
-  :`<div class="row">${testMode?'':`<button onclick="dn.hint++;dn.hd=true;if(dn.hint>2)dn.show=true;draw()">${dn.hint?'More help':'Hint'}</button>`}<button class="p" onclick="dn.show=true;draw()">Reveal</button></div>`)}
-function nav(){return `<nav><h1>식당 한국어</h1>${D.meta?`<button class="pill" onclick="goalCycle()" title="Streak and daily goal. Tap to change the goal.">🔥 ${D.meta.streak} · ${D.meta.n}/${goal()}${D.meta.n>=goal()?' ✓':''}</button>`:''}<button class="${tab=='practice'?'on':''}" onclick="tab='practice';draw()">Practice</button><button class="${tab=='manage'?'on':''}" onclick="tab='manage';load()">Manage</button></nav>`}
-function practice(){let h=nav()+banner();
- if(i>=Q.length&&cur){const S=secs(),j=S.findIndex(s=>s[0]==cur),nx=S[j+1];return h+`<div class="card"><p class="en">${E(S[j][1])} complete.</p><p>${stats.n} clean, ${stats.a} close, ${stats.m} missed.</p><div class="row"><button onclick="sectionAt(${j})">Run it again</button>${nx?`<button class="p" onclick="sectionAt(${j+1})">Next: ${E(nx[1])}</button>`:''}</div></div>`}
- if(i>=Q.length){const w=D.phrases.filter(p=>!p.retired&&!p.new&&(p.miss>0||p.box<=1)).length;
-  return h+`<div class="card"><p class="en">${total?'Session done.':'Nothing due right now.'}</p>${total?`<p>${stats.n} clean, ${stats.a} close, ${stats.m} missed.</p>`:''}<p class="mut">Pace adapts to your results: ${D.newN} new phrases per session. ${w} phrase${w==1?'':'s'} worth another pass.</p><button class="p" onclick="queue(true);draw()">${w>2?'Practice weak spots':'Practice more'}</button></div>`}
- if(Q[i].new&&!intro[Q[i].id])return h+introCard(Q[i]);
- const p=Q[i],seen=show||korean,tough=p.miss>=2;
- h+=(cur?`<div class="mut">Lesson: ${E((secs().find(s=>s[0]==cur)||[0,cur])[1])} · ${Math.min(i+1,Q.length)} of ${Q.length}</div>`:'')+`<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><p class="msg">${E(msg||(tough?'This one has been tricky. Hints are welcome here.':''))}</p>`;
- const body=seen?`<div class="ko" lang="ko">${E(p.ko)}</div><div class="rom">${E(p.rom)}</div>`+(p.alts.length?`<div class="alt">Also OK: ${p.alts.map(a=>E(a.ko)+' ('+E(a.rom)+')').join(' · ')}</div>`:'')+((tough||hint>1)?chunks(p):'')
-  :hint==1?`<div class="ko" lang="ko">${E(mask(p))}</div><p class="mut">First syllable of each word. Say what you can.</p>`
-  :hint==2?`<div class="ko" lang="ko">${E(mask(p))}</div><div class="rom">${E(p.rom)}</div><p class="mut">Read the sounds aloud.</p>`:`<p class="mut">Say it out loud, then reveal.</p>`;
- h+=`<div class="card">${p.tip?`<p class="tip">${E(p.tip)}</p>`:''}<div class="mut">${E(p.stage)}${tough?' · tricky':''}</div><p class="en">${E(p.en)}</p>${body}</div>`;
- h+=show?`${hint?'<p class="mut">Hint used, so this counts as Almost at best.</p>':''}<div class="row"><button onclick="grade(0)">Again</button><button onclick="grade(1)">Almost</button>${hint?'':'<button class="p" onclick="grade(2)">Nailed it</button>'}</div>`
-  :`<div class="row"><button onclick="hint++;if(hint>2)show=true;draw()">${hint?'More help':'Hint'}</button><button class="p" onclick="show=true;draw()">Reveal</button></div>`;
- return h+`<p class="mut"><label><input type="checkbox" style="width:auto;margin:0 6px 0 0" ${korean?'checked':''} onchange="korean=this.checked;draw()">Always show Korean (reading mode)</label></p>`}
-function manage(){const st=[...new Set(D.phrases.map(p=>p.stage))];let h=nav();
+function chatView(){
+ if(!ch)return scr((CH||[]).map((s,j)=>`<button class="opt" onclick="chatStart(${j})"><b>${E(s.title)}</b><br><span class="mut sm">${E(s.intro)}</span></button>`).join('')+'<p class="mut sm">Read each message, say your reply aloud, then tap it.</p>');
+ return `<div class="scr"><div class="bd" id="cl"><div id="cm">${ch.log.map((m,j)=>bubHtml(m,j,false)).join('')}</div><div id="ty" onclick="skip&&skip()">${ch.typing?'<div class="bub"><span class="dots"><i></i><i></i><i></i></span></div>':''}</div></div><div class="act col"><div id="co">${ch.opts?optsHtml():ch.done?endHtml():''}</div></div></div>`}
+function manage(){const st=[...new Set(D.phrases.map(p=>p.stage))];let h='';
  const f=edit===null?null:(edit==='new'?{stage:filter||st[0],ko:'',en:'',alt:'',tip:''}:D.phrases.find(p=>p.id===edit));
- if(f)h+=`<div class="card"><b>${edit==='new'?'Add phrase':'Edit phrase'}</b><br>Stage<input id="f0" value="${E(f.stage)}" list="sl"><datalist id="sl">${st.map(s=>`<option>${E(s)}`).join('')}</datalist>Korean (what you say)<input id="f1" value="${E(f.ko)}">English / prompt<input id="f2" value="${E(f.en)}">Also OK (separate with /)<input id="f3" value="${E(f.alt)}">Culture tip (optional, keep brief)<input id="f4" value="${E(f.tip)}"><div class="row"><button class="p" onclick="saveF()">Save</button><button onclick="edit=null;draw()">Cancel</button></div></div>`;
- h+=`<div class="row" style="margin-bottom:8px"><select style="margin:0;flex:2" onchange="filter=this.value;draw()"><option value="">All stages</option>${st.map(s=>`<option ${s==filter?'selected':''}>${E(s)}</option>`).join('')}</select><button onclick="edit='new';draw()">+ Add</button></div>`;
- const L=D.phrases.filter(p=>!filter||p.stage==filter),mast=L.filter(p=>p.box>=5&&!p.retired).length;
- if(mast)h+=`<p class="mut master">${mast} phrase${mast>1?'s are':' is'} fully learned. Retire them to keep practice focused.</p>`;
- L.forEach(p=>{const j=D.phrases.indexOf(p);h+=`<div class="item ${p.retired?'r':''}"><div><b>${E(p.ko)}</b> <span class="tag">${E(p.rom)}</span><br><span class="mut">${E(p.en)}</span><br><span class="tag">${E(p.stage)} · ${p.new?'new':'level '+p.box+' of 5'}${p.miss>=3?' · tricky':''}${p.hs>=2?' · needs hints':''}${p.retired?' · retired':''}</span></div><button onclick="edit=D.phrases[${j}].id;draw()">Edit</button><button onclick="ret(${j})">${p.retired?'Restore':'Retire'}</button><button onclick="del(${j})">Delete</button></div>`});
- return h+'<div class="card"><b>Backup</b><p class="mut">Progress lives on this phone only. Copy a backup now and then and keep it in Notes. Version a8090bd.</p><div class="row"><button onclick="krBackup()">Copy backup</button><button onclick="krRestore()">Restore</button></div></div>'}
-async function saveF(){const g=n=>document.getElementById('f'+n).value;if(!g(1).trim()||!g(2).trim())return alert('Korean and English are required.');
+ if(f)h+=`<div class="card"><b>${edit==='new'?'Add phrase':'Edit phrase'}</b><br>Stage<input id="f0" value="${E(f.stage)}" list="sl"><datalist id="sl">${st.map(s=>`<option>${E(s)}`).join('')}</datalist>Korean (what you say)<input id="f1" value="${E(f.ko)}">English / prompt<input id="f2" value="${E(f.en)}">Also OK (separate with /)<input id="f3" value="${E(f.alt)}">Tip (optional, brief)<input id="f4" value="${E(f.tip)}"><div class="row2"><button class="p" onclick="saveF()">Save</button><button onclick="edit=null;draw()">Cancel</button></div></div>`;
+ h+=`<div class="row2" style="margin-bottom:8px"><select style="margin:0" onchange="filter=this.value;draw()"><option value="">All lessons</option>${st.map(s=>`<option ${s==filter?'selected':''}>${E(s)}</option>`).join('')}</select><button onclick="edit='new';draw()">+ Add</button></div>`;
+ D.phrases.filter(p=>!filter||p.stage==filter).forEach(p=>{const j=D.phrases.indexOf(p);h+=`<div class="item ${p.retired?'r':''}"><div><b>${E(p.ko)}</b> <span class="tag">${E(p.rom)}</span><br><span class="mut sm">${E(p.en)}</span><br><span class="tag">${E(p.stage)} · ${p.new?'new':'level '+p.box+' of 5'}${p.retired?' · retired':''}</span></div><button onclick="edit=D.phrases[${j}].id;draw()">Edit</button><button onclick="ret(${j})">${p.retired?'Restore':'Retire'}</button><button onclick="del(${j})">Delete</button></div>`});
+ return scr(h)}
+async function saveF(){const g=n=>$('f'+n).value;if(!g(1).trim()||!g(2).trim())return alert('Korean and English are required.');
  await api('/api/save',{id:edit==='new'?'':edit,stage:g(0)||'General',ko:g(1),en:g(2),alt:g(3),tip:g(4)});edit=null;draw()}
 async function ret(j){const p=D.phrases[j];await api('/api/retire',{id:p.id,on:!p.retired});draw()}
 async function del(j){const p=D.phrases[j];if(!confirm('Delete "'+p.ko+'" permanently? Retire hides it but keeps your progress.'))return;await api('/api/delete',{id:p.id});draw()}
-function draw(){document.getElementById('s').innerHTML=side();document.getElementById('m').innerHTML=tab=='practice'?practice():tab=='dinner'?dinnerView():tab=='quiz'?quizView():tab=='chat'?chatView():manage()}
-async function load(){await api('/api/data');if(tab=='practice'&&!Q.length)queue();draw()}
+const setGoal=n=>setX({goal:+n});
+function sheetHtml(){return `<div class="back" onclick="sheet=false;draw()"></div><div class="sheet" role="dialog" aria-label="Settings"><div class="row2"><b>Settings</b><button onclick="sheet=false;draw()">Done</button></div>
+ <label class="chk"><input type="checkbox" ${showRom()?'checked':''} onchange="setX({rom:this.checked})">Show sounds (romanization)</label>
+ <label class="chk"><input type="checkbox" ${showEn()?'checked':''} onchange="setX({eng:this.checked})">Show English in chat and scenes</label>
+ <p class="mut sm" style="margin:10px 0 0">Daily goal</p><div class="seg">${[5,10,15,20].map(n=>`<button class="${goal()==n?'on':''}" onclick="setGoal(${n})">${n}</button>`).join('')}</div>
+ <div class="act" style="padding:4px 0"><button onclick="sheet=false;tab='manage';draw()">Edit phrases</button></div>
+ <p class="mut sm" style="margin:10px 0 0">Backup (progress lives on this phone only)</p><div class="act" style="padding:4px 0"><button onclick="krBackup()">Copy backup</button><button onclick="krRestore()">Restore</button></div><p class="mut sm">Version 746a114</p></div>`}
+const hdr=()=>(tab=='home'?'<h1>식당 한국어</h1>':'<button onclick="goHome()" aria-label="Back to lessons">‹ Back</button>')+`<span class="sp"></span><span class="mut sm">${D.meta.n} of ${goal()} today${D.meta.streak>1?' · 🔥 '+D.meta.streak:''}</span><button aria-label="Settings" onclick="sheet=true;draw()">⚙</button>`;
+const VIEWS={home,practice,dinner:dinnerView,quiz:quizView,chat:chatView,manage};
+function draw(){if(tab!='chat'&&ch)ch=null;$('hd').innerHTML=hdr();$('m').innerHTML=VIEWS[tab]();$('sh').innerHTML=sheet?sheetHtml():''}
+async function load(){await api('/api/data');draw()}
 load();
-</script><script>document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D&&tab=='practice'&&!cur&&i>=Q.length)api('/api/data').then(()=>{queue();draw()})})</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
+</script><script>document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D)api('/api/data').then(()=>{if(tab!='chat'&&tab!='dinner')draw()})})</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
