@@ -38,8 +38,10 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 14px}
 .back{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:5}
 .sheet{position:fixed;left:0;right:0;bottom:0;max-height:88dvh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;z-index:6;animation:pop .2s ease-out}
 .seg{display:flex;gap:6px;margin:4px 0 10px}.seg button{padding:6px 14px}.seg button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}.chk{display:flex;gap:10px;align-items:center;margin:10px 0}.chk input{width:auto;margin:0}
+.tabs{margin:0 0 10px}.tabs button{flex:1;padding:9px 6px}.fbtn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);cursor:pointer;flex:1}
+.upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;max-width:616px;margin:0 auto;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 @media(max-height:700px){.card{padding:10px 14px}.en{margin-bottom:6px}.prev{display:none}}
-</style></head><body><div id="app"><header id="hd"></header><main id="m"></main></div><div id="sh"></div><script>const krRomanize=(()=>{
+</style></head><body><div id="app"><header id="hd"></header><main id="m"></main></div><div id="sh"></div><div id="up"></div><script>const krRomanize=(()=>{
 const L="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ",V="ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ",T=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
 const zip=(k,v)=>Object.fromEntries([...k].map((c,i)=>[c,v.split(' ')[i]]));
 const INIT=zip(L,"g kk n d tt r m b pp s ss  j jj ch k t p h"),VOW=zip(V,"a ae ya yae eo e yeo ye o wa wae oe yo u wo we wi yu eu ui i");
@@ -72,20 +74,20 @@ const SEED={"phrases": [{"stage": "Arriving", "ko": "두 명이에요", "en": "T
 const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},W={n:0},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(!W.n++)alert('Progress could not be saved. Add the app to your Home Screen and open it from there.')}};
 let PH=LS('kr-phr',null)||SEED.phrases.map(p=>({...p})),PR=LS('kr-prog',{c:{},r:[],h:[]});
 const IV=[0,1,3,7,14,30],R=krRomanize,key=p=>p.stage+'|'+p.ko+'|'+p.en,day=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)+719163;
-const ent=id=>[...(PR.c[id]||[0,0,0,0]),0,0].slice(0,4);
+const ent=id=>[...(PR.c[id]||[0,0,0,0,0]),0,0].slice(0,5);
 let ADDED=0,seen=LS('kr-seen',null);
 function merge(){const sk=SEED.phrases.map(key);if(!seen)seen=[...new Set(sk.concat(PH.map(key)))];const have=new Set(PH.map(key));let add=0;
  SEED.phrases.forEach(p=>{const k=key(p);if(!seen.includes(k)){seen.push(k);ADDED++;if(!have.has(k)){PH.push({...p});add=1}}});
  if(add)SV('kr-phr',PH);SV('kr-seen',seen)}
 merge();
-function state(){const out=PH.map(p=>{const k=key(p),[box,due,miss,hs]=ent(k);return {...p,id:k,rom:R(p.ko),box,due,miss,hs,new:!PR.c[k],retired:PR.r.includes(k),alts:p.alt.split('/').map(a=>a.trim()).filter(Boolean).map(a=>({ko:a,rom:R(a)}))}});
+function state(){const out=PH.map(p=>{const k=key(p),[box,due,miss,hs,last]=ent(k);return {...p,id:k,rom:R(p.ko),box,due,miss,hs,last,new:!PR.c[k],retired:PR.r.includes(k),alts:p.alt.split('/').map(a=>a.trim()).filter(Boolean).map(a=>({ko:a,rom:R(a)}))}});
  const h=PR.h||[],acc=h.length>=6?h.filter(x=>x).length/h.length:null;const m=PR.m||{s:0,l:0,n:0,d:0},t=day();return {added:ADDED,meta:{streak:m.l>=t-1?m.s:0,n:m.d==t?m.n:0},x:PR.x||{},today:t,phrases:out,newN:acc==null?5:acc>=.9?7:acc<.6?2:5}}
 function touch(n){const t=day(),m=PR.m=PR.m||{s:0,l:0,n:0,d:t};if(m.d!=t){m.n=0;m.d=t}
  if(n){if(m.l!=t){m.s=m.l==t-1?m.s+1:1;m.l=t}m.n+=n}}
 function grade(id,g,hint){let [box,,miss,hs]=ent(id);
  if(g==0){box=0;miss++}else if(hint){hs++;if(hs>=2)box=Math.max(0,box-1)}else if(g==2){box=Math.min(5,box+1);hs=0;if(box>=3)miss=Math.max(0,miss-1)}
  let iv=miss<2?IV[box]:Math.floor(IV[box]/2);if(hint&&g)iv=Math.min(iv,2);
- PR.c[id]=[box,day()+(g==0?0:Math.max(1,iv)),miss,hs];PR.h=[...(PR.h||[]),g].slice(-20);touch(1)}
+ PR.c[id]=[box,day()+(g==0?0:Math.max(1,iv)),miss,hs,day()];PR.h=[...(PR.h||[]),g].slice(-20);touch(1)}
 const scene=n=>SEED.scenes[n=='takeout'?'takeout':'dinner'].map(st=>st.map(v=>({w:v.w?{ko:v.w[0],rom:R(v.w[0]),en:v.w[1]}:null,goal:v.g,ans:v.a.map(x=>({ko:x,rom:R(x)})),stat:(PR.v||{})[v.g+'|'+v.a[0]]||[0,0]})));
 function sceneResult(d){touch(1);PR.v=PR.v||{};const s=PR.v[d.k]=PR.v[d.k]||[0,0];s[0]++;if(d.bad){s[1]++;PH.forEach(p=>{if(p.ko==d.ko)grade(key(p),d.bad==2?0:1,d.bad==1)})}}
 const chat=()=>SEED.chat.map(s=>({...s,nodes:Object.fromEntries(Object.entries(s.nodes).map(([k,n])=>[k,{p:n.p.map(([a,b])=>[a,b,R(a)]),o:n.o.map(([a,b,c,d])=>[a,b,c,d,R(a)])}]))}));
@@ -103,17 +105,24 @@ const f=async(p,o)=>{const post=o&&o.body,d=post?JSON.parse(o.body):{},u=p.split
  else if(u=='/api/meta'){if(d.x)PR.x=d.x;touch(d.touch||0)}
  SV('kr-prog',PR);if(dup)alert('That phrase already exists.');return J(state())};
 if(typeof window!=='undefined'){window.fetch=f;
- window.krBackup=async()=>{const t=JSON.stringify({PH,PR,S:seen});try{await navigator.clipboard.writeText(t);alert('Backup copied. Paste it into Notes to keep it safe.')}catch(e){prompt('Copy this backup:',t)}};
- window.krRestore=()=>{const t=prompt('Paste your backup');if(!t)return;try{const o=JSON.parse(t);
+ const mark=()=>{PR.x=PR.x||{};PR.x.bk=day();SV('kr-prog',PR);if(typeof load=='function')load()};
+ const dump=()=>JSON.stringify({PH,PR,S:seen});
+ window.krBackup=async()=>{const t=dump();try{await navigator.clipboard.writeText(t);alert('Backup copied. Paste it into Notes to keep it safe.')}catch(e){prompt('Copy this backup:',t)}mark()};
+ window.krBackupFile=async()=>{const t=dump();try{const f=new File([t],'korean-backup-'+new Date().toISOString().slice(0,10)+'.json',{type:'application/json'});
+   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Korean backup'});mark();return}}catch(e){if(e&&e.name=='AbortError')return}
+  return window.krBackup()};
+ const restore=t=>{try{const o=JSON.parse(t);
   if(o.PH&&(!Array.isArray(o.PH)||o.PH.some(p=>!p||!p.ko||!p.en)))throw 0;const pr=o.PR||o;if(!pr.c)throw 0;
   if(o.PH)PH=o.PH.map(p=>({stage:p.stage||'General',ko:p.ko,en:p.en,alt:p.alt||'',tip:p.tip||''}));
-  PR=Object.assign({r:[],h:[]},pr);if(o.S)seen=o.S;SV('kr-phr',PH);SV('kr-prog',PR);merge();alert('Restored.');load()}catch(e){alert('That did not look like a backup.')}};
+  PR=Object.assign({r:[],h:[]},pr);if(o.S)seen=o.S;SV('kr-phr',PH);SV('kr-prog',PR);merge();alert('Restored.');if(typeof load=='function')load()}catch(e){alert('That did not look like a backup.')}};
+ window.krRestore=()=>{const t=prompt('Paste your backup');if(t)restore(t)};
+ window.krRestoreFile=inp=>{const f=inp.files&&inp.files[0];if(!f)return;f.text().then(restore);inp.value=''};
  try{navigator.storage.persist()}catch(e){}}
 return f})();
-</script><script>let D=null,tab='home',Q=[],i=0,show=false,total=0,edit=null,filter='',hint=0,cur=null,need={},msg='',run=0,intro={},reps=0,note=true,stats={n:0,a:0,m:0},sheet=false,dn=null,qz=null,CH=null,ch=null,LINES=null,skip=null;
+</script><script>let D=null,tab='home',Q=[],i=0,show=false,total=0,edit=null,filter='',hint=0,cur=null,need={},msg='',run=0,intro={},reps=0,note=true,stats={n:0,a:0,m:0},sheet=false,dn=null,qz=null,CH=null,ch=null,LINES=null,skip=null,ht='daily',mode='lesson',dailyIds=[];
 const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function api(p,b){const r=await fetch(p,b?{method:'POST',body:JSON.stringify(b)}:{});D=await r.json()}
-const $=id=>document.getElementById(id),X=()=>D.x||{},goal=()=>X().goal||10,shuf=a=>[...a].sort(()=>Math.random()-.5);
+const $=id=>document.getElementById(id),X=()=>D.x||{},shuf=a=>[...a].sort(()=>Math.random()-.5);
 const showRom=()=>X().rom!==false,showEn=()=>X().eng!==false;
 async function setX(o){await api('/api/meta',{x:{...X(),...o},touch:0});draw()}
 const animOn=()=>!(typeof matchMedia=='function'&&matchMedia('(prefers-reduced-motion:reduce)').matches);
@@ -122,31 +131,47 @@ const ORDER=[['Arriving','Arriving'],['Seating','Getting seated'],['Menu','Menu 
 function secs(){const live=D.phrases.filter(p=>!p.retired),ks=[...new Set(live.map(p=>p.stage))],o=ORDER.filter(s=>ks.includes(s[0]));return o.concat(ks.filter(k=>!ORDER.some(s=>s[0]==k)).map(k=>[k,k]))}
 const lname=k=>(secs().find(s=>s[0]==k)||[0,k])[1],goHome=()=>{tab='home';cur=null;sheet=false;draw()};
 function begin(){total=Q.length;i=0;show=false;hint=0;need={};msg='';run=0;intro={};reps=0;stats={n:0,a:0,m:0}}
-function review(){Q=D.phrases.filter(p=>!p.retired&&!p.new&&p.due<=D.today);cur=null;tab='practice';begin();draw()}
-function section(k){Q=D.phrases.filter(p=>!p.retired&&p.stage==k);cur=k;tab='practice';begin();draw()}
+function section(k){Q=D.phrases.filter(p=>!p.retired&&p.stage==k);cur=k;mode='lesson';tab='practice';begin();draw()}
 const sectionAt=j=>section(secs()[j][0]);
 async function grade(g){const p=Q[i];await api('/api/grade',{id:p.id,g,hint:hint>0});
  if(g==0){need[p.id]=2;stats.m++;run=0;Q.splice(Math.min(i+4,Q.length),0,p);msg='Missing is how it sticks. This one comes back in a few cards.'}
  else{g==2?stats.n++:stats.a++;run=g==2?run+1:0;
   if(need[p.id]){need[p.id]--;if(need[p.id]>0){Q.splice(Math.min(i+7,Q.length),0,p);msg='Good. One more clean pass and it sticks.'}else{delete need[p.id];msg='Recovered. That one is yours now.'}}
   else msg=g==1?'Close. It will come back tomorrow for another look.':run>=5?run+' in a row. Keep going.':run>=3?'Three clean in a row.':'Nice.'}
- i++;show=false;hint=0;draw()}
+ i++;show=false;hint=0;if(i>=Q.length&&mode=='daily')await finishDaily();draw()}
 const mask=p=>p.ko.replace(/[?,]/g,'').split(' ').map(w=>w[0]+'○'.repeat(w.length-1)).join(' ');
 function banner(){return D.added&&note?`<div class="card"><b>${D.added} new phrase${D.added==1?'':'s'} added.</b> Look for them in the lessons.<div style="margin-top:8px"><button onclick="note=false;draw()">Dismiss</button></div></div>`:''}
-function home(){const live=D.phrases.filter(p=>!p.retired),due=live.filter(p=>!p.new&&p.due<=D.today).length;
- return scr((due?`<div class="card row2"><b>${due} to review</b><button class="p" onclick="review()">Review</button></div>`:'')+banner()+`<div class="sbh">Lessons</div>`
-  +secs().map(([k,n],j)=>{const L=live.filter(p=>p.stage==k),l=L.filter(p=>!p.new&&p.box>=3).length;return `<button class="opt lsn" onclick="sectionAt(${j})"><span><b>${j+1}. ${E(n)}</b><br><span class="mut sm">${l} of ${L.length} learned</span></span><span class="mbar"><i style="width:${L.length?l/L.length*100:0}%"></i></span></button>`}).join('')
-  +`<div class="sbh">Practice</div><button class="opt" onclick="dinner('dinner')"><b>Sit-down dinner</b><br><span class="mut sm">Arrive, order, eat and pay</span></button><button class="opt" onclick="dinner('takeout')"><b>Takeout</b><br><span class="mut sm">Order to go, pay first, pick up</span></button><button class="opt" onclick="chatMenu()"><b>Text chat</b><br><span class="mut sm">Reply to the server by choosing</span></button><button class="opt" onclick="quiz()"><b>Meaning check</b><br><span class="mut sm">What did the server say?</span></button>`)}
+const trouble=p=>p.miss*2+(p.hs||0)*2+(p.box<=1?1:0),learnedN=L=>L.filter(p=>!p.new&&p.box>=2).length;
+function buildDaily(excl){const ex=new Set(excl||[]),live=D.phrases.filter(p=>!p.retired&&!ex.has(p.id)),old=live.filter(p=>!p.new),
+ tr=old.filter(p=>trouble(p)>=2).sort((a,b)=>trouble(b)-trouble(a)).slice(0,4),taken=new Set(tr.map(p=>p.id)),
+ due=old.filter(p=>!taken.has(p.id)&&p.due<=D.today).sort((a,b)=>a.due-b.due);let rv=due.slice(0,6);
+ if(rv.length<4)rv=rv.concat(old.filter(p=>!taken.has(p.id)&&!rv.includes(p)).sort((a,b)=>(a.last||0)-(b.last||0)).slice(0,4-rv.length));
+ const n=D.newN<=2||tr.length>=3?1:D.newN>=7&&tr.length<=1?3:2,nw=[];
+ for(const [k] of secs())for(const p of live.filter(p=>p.stage==k&&p.new)){if(nw.length<n)nw.push(p)}
+ return {rv,tr,nw,all:[...rv,...tr,...nw]}}
+function startDaily(excl){const S=buildDaily(excl);if(!S.all.length)return;Q=S.all;mode='daily';cur=null;tab='practice';begin();dailyIds=S.all.map(p=>p.id);draw()}
+async function finishDaily(){const d=X().daily,prev=d&&d.d==D.today?d.ids:[];await api('/api/meta',{x:{...X(),daily:{d:D.today,done:true,ids:[...new Set([...prev,...dailyIds])]}},touch:0})}
+function backupNote(){if(D.phrases.filter(p=>!p.new).length<5)return '';const bk=X().bk,age=bk?D.today-bk:null;if((X().bkS||0)>D.today||(age!==null&&age<7))return '';
+ return `<div class="card"><b>${bk?'Last backup: '+age+' days ago':'No backup yet'}</b><p class="mut sm" style="margin:4px 0 8px">Your progress lives only on this phone.</p><div class="row2"><button onclick="krBackupFile()">Back up now</button><button onclick="setX({bkS:D.today+3})">Later</button></div></div>`}
+function dailyTab(){const dd=X().daily,done=dd&&dd.d==D.today&&dd.done;let b=banner()+backupNote();
+ if(done)return b+`<div class="card"><p class="en">Done today ✓</p><p class="mut sm" style="margin:0">${dd.ids.length} phrases practiced.</p></div><button class="opt" onclick="chatToday()"><b>Today’s conversation</b><br><span class="mut sm">Use today’s phrases with the server</span></button><button class="opt" onclick="startDaily(X().daily.ids)"><b>Another round</b><br><span class="mut sm">A few more phrases</span></button>`;
+ const S=buildDaily(),parts=[[S.rv.length,'review'],[S.tr.length,'trouble spot'+(S.tr.length==1?'':'s')],[S.nw.length,'new']].filter(x=>x[0]).map(x=>x[0]+' '+x[1]).join(' · ');
+ return b+`<div class="card"><p class="en">Today’s practice</p><p class="mut sm" style="margin:0 0 10px">Review what you know, work on tricky phrases, and learn a few new ones.</p>${S.all.length?`<p style="margin:0 0 12px"><b>${parts}</b><br><span class="mut sm">About ${Math.max(2,Math.round(S.all.length*.8))} minutes</span></p><button class="p" style="width:100%" onclick="startDaily()">Start</button>`:`<p class="mut">You have learned everything for now. Try a scene or a chat under Practice.</p>`}</div>`}
+function lessonsTab(live){return secs().map(([k,n],j)=>{const L=live.filter(p=>p.stage==k),l=learnedN(L);return `<button class="opt lsn" onclick="sectionAt(${j})"><span><b>${j+1}. ${E(n)}</b><br><span class="mut sm">${l} of ${L.length} learned</span></span><span class="mbar"><i style="width:${L.length?l/L.length*100:0}%"></i></span></button>`}).join('')}
+const practiceTab=()=>`<button class="opt" onclick="dinner('dinner')"><b>Sit-down dinner</b><br><span class="mut sm">Arrive, order, eat and pay</span></button><button class="opt" onclick="dinner('takeout')"><b>Takeout</b><br><span class="mut sm">Order to go, pay first, pick up</span></button><button class="opt" onclick="chatMenu()"><b>Text chat</b><br><span class="mut sm">Reply to the server by choosing</span></button><button class="opt" onclick="quiz()"><b>Meaning check</b><br><span class="mut sm">What did the server say?</span></button>`;
+function home(){const live=D.phrases.filter(p=>!p.retired);
+ return `<div class="scr"><div class="seg tabs">${[['daily','Daily'],['lessons','Lessons'],['practice','Practice']].map(([k,n])=>`<button class="${ht==k?'on':''}" onclick="ht='${k}';draw()">${n}</button>`).join('')}</div><div class="bd">${ht=='daily'?dailyTab():ht=='lessons'?banner()+lessonsTab(live):practiceTab()}</div></div>`}
 function practice(){
  if(i>=Q.length){const S=secs(),j=S.findIndex(s=>s[0]==cur),nx=cur?S[j+1]:null;
-  return scr(`<div class="card"><p class="en">${cur?E(lname(cur))+' complete.':'Review done.'}</p>${total?`<p>${stats.n} clean, ${stats.a} close, ${stats.m} missed.</p>`:''}</div>`,
-   cur?`<button onclick="sectionAt(${j})">Run it again</button>${nx?`<button class="p" onclick="sectionAt(${j+1})">Next: ${E(nx[1])}</button>`:`<button class="p" onclick="goHome()">Done</button>`}`:`<button class="p" onclick="goHome()">Done</button>`)}
+  if(mode=='daily')return scr(`<div class="card"><p class="en">Daily complete ✓</p><p>${stats.n} clean, ${stats.a} close, ${stats.m} missed.</p></div><div class="card"><b>Try them in a conversation</b><p class="mut sm" style="margin:4px 0 0">A short chat that uses today’s phrases.</p></div>`,`<button onclick="goHome()">Not now</button><button class="p" onclick="chatToday()">Start conversation</button>`);
+  return scr(`<div class="card"><p class="en">${E(lname(cur))} complete.</p><p>${stats.n} clean, ${stats.a} close, ${stats.m} missed.</p></div>`,
+   `<button onclick="sectionAt(${j})">Run it again</button>${nx?`<button class="p" onclick="sectionAt(${j+1})">Next: ${E(nx[1])}</button>`:`<button class="p" onclick="goHome()">Done</button>`}`)}
  const p=Q[i];
  if(p.new&&!intro[p.id])return scr(`<p class="msg">${E(msg)}</p><div class="mut sm">New phrase</div><div class="card">${p.tip?`<p class="tip">${E(p.tip)}</p>`:''}<p class="en">${E(p.en)}</p><div class="ko" lang="ko">${E(p.ko)}</div><div class="rom">${E(p.rom)}</div></div><p class="mut sm">Say it aloud a few times, slowly. Next you will try it from memory.</p>`,
   `<button onclick="reps++;draw()">Said it aloud (${reps}/3)</button><button class="${reps>=3?'p':''}" onclick="intro[Q[i].id]=1;reps=0;draw()">Continue</button>`);
- const rom=showRom()||hint>1,body=show?`<div class="ko" lang="ko">${E(p.ko)}</div>`+(rom?`<div class="rom">${E(p.rom)}</div>`:''):hint==1?`<div class="ko">${E(mask(p))}</div>`:hint==2?`<div class="ko">${E(mask(p))}</div><div class="rom">${E(p.rom)}</div>`:`<p class="mut sm">Say it out loud, then reveal.</p>`;
- return scr(`<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><div class="mut sm">${cur?E(lname(cur))+' · ':''}${Math.min(i+1,Q.length)} of ${Q.length}</div><p class="msg">${E(msg)}</p><div class="card">${p.tip?`<p class="tip">${E(p.tip)}</p>`:''}<p class="en">${E(p.en)}</p>${body}</div>`+(show&&hint?'<p class="mut sm">Hint used, so this counts as Almost at best.</p>':''),
-  show?`<button onclick="grade(0)">Again</button><button onclick="grade(1)">Almost</button>${hint?'':'<button class="p" onclick="grade(2)">Nailed it</button>'}`:`<button onclick="hint++;if(hint>2)show=true;draw()">${hint?'More help':'Hint'}</button><button class="p" onclick="show=true;draw()">Reveal</button>`)}
+ const body=show?`<div class="ko" lang="ko">${E(p.ko)}</div>`+(showRom()?`<div class="rom">${E(p.rom)}</div>`:''):hint?`<div class="ko">${E(mask(p))}</div>`:`<p class="mut sm">Say it out loud, then reveal.</p>`;
+ return scr(`<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><div class="mut sm">${mode=='daily'?'Daily · ':cur?E(lname(cur))+' · ':''}${Math.min(i+1,Q.length)} of ${Q.length}</div><p class="msg">${E(msg)}</p><div class="card">${p.tip?`<p class="tip">${E(p.tip)}</p>`:''}<p class="en">${E(p.en)}</p>${body}</div>`+(show&&hint?'<p class="mut sm">Hint used, so this counts as Almost at best.</p>':''),
+  show?`<button onclick="grade(0)">Again</button><button onclick="grade(1)">Almost</button>${hint?'':'<button class="p" onclick="grade(2)">Nailed it</button>'}`:`${hint?'':'<button onclick="hint=1;draw()">Hint</button>'}<button class="p" onclick="show=true;draw()">Reveal</button>`)}
 function pick(v){const w=v.map(x=>x.stat[0]?1+4*x.stat[1]/x.stat[0]:2);let r=Math.random()*w.reduce((a,b)=>a+b),j=0;for(;j<w.length-1;j++){r-=w[j];if(r<=0)break}return v[j]}
 async function dinner(name){const S=await (await fetch('/api/scene?name='+name)).json();dn={name,S:S.map(pick),i:0,hint:0,show:false,me:false,hd:false,tries:0,res:[],msg:''};tab='dinner';draw()}
 function dnGrade(g){const s=dn.S[dn.i];if(g==0){dn.tries++;dn.hint=0;dn.show=false;dn.msg='Try that line again.';return draw()}
@@ -154,12 +179,12 @@ function dnGrade(g){const s=dn.S[dn.i];if(g==0){dn.tries++;dn.hint=0;dn.show=fal
 function dinnerView(){
  if(dn.i>=dn.S.length){const c=dn.res.filter(r=>r.g==2&&!r.tries).length,w=dn.res.filter(r=>r.g<2||r.tries);
   return scr(`<div class="card"><p class="en">${dn.name=='takeout'?'Takeout':'Dinner'} complete.</p><p>${c} of ${dn.S.length} lines clean on the first try, no hints.</p>${w.length?'<p class="mut sm">Worth another look:</p>'+w.map(r=>`<div class="alt">${E(r.s.goal)}: <b>${E(r.s.ans[0].ko)}</b> (${E(r.s.ans[0].rom)})</div>`).join(''):''}</div>`,`<button onclick="goHome()">Done</button><button class="p" onclick="dinner('${dn.name}')">Run another</button>`)}
- const s=dn.S[dn.i],a=s.ans[0],last=dn.res.slice(-1)[0],rom=showRom()||dn.hint>1;
+ const s=dn.S[dn.i],a=s.ans[0],last=dn.res.slice(-1)[0],rom=showRom();
  let b=`<div class="bar"><i style="width:${dn.i/dn.S.length*100}%"></i></div>`+(last?`<div class="prev">${last.s.w?`<div class="bub">${E(last.s.w.ko)}</div>`:''}<div class="bub me">${E(last.s.ans[0].ko)}</div></div>`:'');
  if(s.w)b+=`<div class="bub"><b class="kk" lang="ko">${E(s.w.ko)}</b>${showRom()?`<br><span class="rom">${E(s.w.rom)}</span>`:''}${showEn()||dn.me?`<br><span class="en2">${E(s.w.en)}</span>`:`<br><button class="chip" onclick="dn.me=true;draw()">meaning</button>`}</div>`;
- const body=dn.show?`<div class="ko" lang="ko">${E(a.ko)}</div>`+(rom?`<div class="rom">${E(a.rom)}</div>`:''):dn.hint==1?`<div class="ko">${E(mask(a))}</div>`:dn.hint==2?`<div class="ko">${E(mask(a))}</div><div class="rom">${E(a.rom)}</div>`:`<p class="mut sm">Say your reply out loud, then reveal.</p>`;
+ const body=dn.show?`<div class="ko" lang="ko">${E(a.ko)}</div>`+(rom?`<div class="rom">${E(a.rom)}</div>`:''):dn.hint?`<div class="ko">${E(mask(a))}</div>`:`<p class="mut sm">Say your reply out loud, then reveal.</p>`;
  b+=`<p class="msg">${E(dn.msg)}</p><div class="card"><div class="mut sm">Your turn</div><p class="en">${E(s.goal)}</p>${body}</div>`+(dn.show&&dn.hd?'<p class="mut sm">Hint used, so this counts as Almost at best.</p>':'');
- return scr(b,dn.show?`<button onclick="dnGrade(0)">Again</button><button onclick="dnGrade(1)">Almost</button>${dn.hd?'':'<button class="p" onclick="dnGrade(2)">Nailed it</button>'}`:`<button onclick="dn.hint++;dn.hd=true;if(dn.hint>2)dn.show=true;draw()">${dn.hint?'More help':'Hint'}</button><button class="p" onclick="dn.show=true;draw()">Reveal</button>`)}
+ return scr(b,dn.show?`<button onclick="dnGrade(0)">Again</button><button onclick="dnGrade(1)">Almost</button>${dn.hd?'':'<button class="p" onclick="dnGrade(2)">Nailed it</button>'}`:`${dn.hint?'':'<button onclick="dn.hint=1;dn.hd=true;draw()">Hint</button>'}<button class="p" onclick="dn.show=true;draw()">Reveal</button>`)}
 async function lines(){if(LINES)return LINES;const m=new Map();for(const n of ['dinner','takeout'])(await (await fetch('/api/scene?name='+n)).json()).forEach(st=>st.forEach(v=>{if(v.w)m.set(v.w.ko,v.w)}));return LINES=[...m.values()]}
 async function quiz(){const L=await lines(),st=X().q||{},w=L.map(l=>{const s=st[l.ko]||[0,0];return s[0]?1+3*s[1]/s[0]:2}),pool=L.map((l,j)=>j),pk=[];
  while(pk.length<6&&pool.length){let r=Math.random()*pool.reduce((a,j)=>a+w[j],0),k=0;for(;k<pool.length-1;k++){r-=w[pool[k]];if(r<=0)break}pk.push(pool.splice(k,1)[0])}
@@ -181,19 +206,32 @@ function bubHtml(m,j,an){if(m.who=='n')return `<div class="nar${an?' in':''}">${
 function addBub(m){const c=$('cm');if(c){c.insertAdjacentHTML('beforeend',bubHtml(m,ch.log.length-1,animOn()));scrollEnd()}}
 function chatRv(j){ch.log[j].re=true;const c=$('cm');if(c)c.innerHTML=ch.log.map((m,k)=>bubHtml(m,k,false)).join('')}
 function optsHtml(){return ch.opts.map((o,j)=>{const es=showEn()||(ch.ro[j]||{}).e;
- return `<div class="orow in"><button class="opt" onclick="chatPick(${j})"><span class="kk" lang="ko">${E(o[0])}</span>${showRom()?`<br><span class="rom">${E(o[4])}</span>`:''}${es?`<br><span class="mut sm">${E(o[1])}</span>`:''}</button>${es?'':`<button class="chip" onclick="chatRo(${j})">meaning</button>`}</div>`}).join('')}
+ return `<div class="orow in"><button class="opt" onclick="chatPick(${j})"><span class="kk" lang="ko">${E(o[0])}</span>${o[5]?'<span class="tag"> · from today</span>':''}${showRom()?`<br><span class="rom">${E(o[4])}</span>`:''}${es?`<br><span class="mut sm">${E(o[1])}</span>`:''}</button>${es?'':`<button class="chip" onclick="chatRo(${j})">meaning</button>`}</div>`}).join('')}
 function chatRo(j){ch.ro[j]={e:true};ch.hints.add(ch.opts[j][0]);setOpts()}
-function endHtml(){const h=ch.hints.size;return `<div class="card"><p class="en">Chat complete.</p><p>${ch.turns} replies, ${ch.slips} slip${ch.slips==1?'':'s'}${h?`, ${h} peek${h==1?'':'s'} at the meaning`:''}.</p><div class="row2"><button onclick="goHome()">Done</button><button class="p" onclick="chatStart(${CH.indexOf(ch.sc)})">Play again</button></div></div>`}
+function endHtml(){const h=ch.hints.size,T=ch.T||[],un=T.filter(p=>!ch.used.has(p.ko));
+ return `<div class="card"><p class="en">${ch.today?'Conversation complete.':'Chat complete.'}</p><p>${ch.turns} replies, ${ch.slips} slip${ch.slips==1?'':'s'}${h?`, ${h} peek${h==1?'':'s'} at the meaning`:''}.</p>${ch.today?`<p class="mut sm">Used ${T.length-un.length} of today’s ${T.length} phrases.${un.length?' Not in this conversation: '+un.map(p=>E(p.ko)).join(', ')+'.':''}</p>`:''}<div class="row2"><button onclick="goHome()">Done</button>${ch.today?'':`<button class="p" onclick="chatStart(${CH.indexOf(ch.sc)})">Play again</button>`}</div></div>`}
 function setOpts(){const o=$('co');if(o)o.innerHTML=ch.opts?optsHtml():ch.done?endHtml():''}
 async function chatMenu(){CH=await (await fetch('/api/chat')).json();ch=null;tab='chat';draw()}
-async function chatStart(j){const sc=CH[j];ch={sc,log:[],opts:null,ro:{},hints:new Set(),typing:false,slips:0,turns:0,done:false,cur:sc.start,tok:Math.random()};tab='chat';draw();await chatNode(sc.start,ch.tok)}
+async function chatStart(j){const sc=CH[j];ch={sc,log:[],opts:null,ro:{},hints:new Set(),typing:false,slips:0,turns:0,done:false,cur:sc.start,tok:Math.random(),used:new Set(),T:[]};tab='chat';draw();await chatNode(sc.start,ch.tok)}
+async function chatToday(){const ids=X().daily&&X().daily.d==D.today?X().daily.ids:dailyIds,T=D.phrases.filter(p=>ids.includes(p.id)),nm=s=>s.replace(/^(네|아니요), /,'').trim(),tk=new Map();
+ T.forEach(p=>[p.ko,...p.alts.map(a=>a.ko)].forEach(k=>tk.set(nm(k),p)));
+ const hit=v=>v.ans.find(a=>tk.has(nm(a.ko))),SC={};for(const n of ['dinner','takeout'])SC[n]=await (await fetch('/api/scene?name='+n)).json();
+ const cnt=n=>SC[n].filter(st=>st.some(hit)).length,S=SC[cnt('takeout')>cnt('dinner')?'takeout':'dinner'],keep=S.map((st,k)=>st.some(hit)||k==0||k>=S.length-2);
+ for(let k=1;keep.filter(Boolean).length<7&&k<S.length-2;k+=2)keep[k]=true;
+ const steps=S.map((st,k)=>({st,k})).filter(x=>keep[x.k]),nodes={},all=S.flat();
+ steps.forEach(({st,k},j)=>{const m=st.filter(hit),v=m.length?m[Math.floor(Math.random()*m.length)]:pick(st),nx=j+1<steps.length?'s'+(j+1):'end',gap=j&&steps[j-1].k!=k-1;
+  const pl=(gap?[['','A little later…','']]:[]).concat(v.w?[[v.w.ko,v.w.en,v.w.rom]]:[['','Your turn: '+v.goal,'']]),
+   good=v.ans.slice(0,2).map(a=>[a.ko,v.goal,nx,undefined,a.rom,hit({ans:[a]})?tk.get(nm(a.ko)).ko:undefined]),seen=new Set(v.ans.map(a=>a.ko)),bad=[];
+  for(const x of shuf(all)){const a=x.ans[0];if(bad.length<2&&!seen.has(a.ko)){seen.add(a.ko);bad.push([a.ko,x.goal,nx,0,a.rom])}}
+  nodes['s'+j]={p:pl,o:good.concat(bad)}});nodes.end={p:[],o:[]};
+ ch={sc:{title:'Today’s conversation',intro:'',start:'s0',nodes},log:[],opts:null,ro:{},hints:new Set(),typing:false,slips:0,turns:0,done:false,cur:'s0',tok:Math.random(),used:new Set(),T,today:true};tab='chat';draw();await chatNode('s0',ch.tok)}
 async function chatNode(id,tok,ls){const n=ch.sc.nodes[id];ch.cur=id;ch.opts=null;setOpts();
  for(const [ko,en,rom] of (ls||n.p)){if(ko)typing(true);await sleep(typeMs(ko));if(!ch||ch.tok!=tok)return;typing(false);const m={who:ko?'p':'n',ko,en,rom};ch.log.push(m);addBub(m);await sleep(animOn()?220:0);if(!ch||ch.tok!=tok)return}
  if(!n.o.length){ch.done=true;setOpts();scrollEnd();chatSave();return}
  ch.opts=shuf(n.o);ch.ro={};setOpts();scrollEnd()}
 async function chatSave(){const q={...(X().q||{})};ch.log.forEach(m=>{if(m.who=='p'){const s=[...(q[m.ko]||[0,0])];s[0]++;if(m.re)s[1]++;q[m.ko]=s}});
  for(const ko of ch.hints)await api('/api/scene',{k:'chat|'+ko,ko,bad:1});await api('/api/meta',{x:{...X(),q},touch:ch.turns});if(tab=='home')draw();else $('hd').innerHTML=hdr()}
-async function chatPick(j){const o=ch.opts[j],tok=ch.tok,m={who:'me',ko:o[0],en:o[1],rom:o[4]};ch.turns++;ch.log.push(m);addBub(m);ch.opts=null;setOpts();
+async function chatPick(j){const o=ch.opts[j],tok=ch.tok,m={who:'me',ko:o[0],en:o[1],rom:o[4]};ch.turns++;if(o[5]&&ch.used)ch.used.add(o[5]);ch.log.push(m);addBub(m);ch.opts=null;setOpts();
  if(o[3]===0){ch.slips++;const ko='네? 다시 말씀해 주세요.';return chatNode(ch.cur,tok,[[ko,'Sorry? Please say that again.',typeof krRomanize=='function'?krRomanize(ko):'']])}
  const nx=o[2].split('|');await chatNode(nx[Math.floor(Math.random()*nx.length)],tok)}
 function chatView(){
@@ -209,16 +247,16 @@ async function saveF(){const g=n=>$('f'+n).value;if(!g(1).trim()||!g(2).trim())r
  await api('/api/save',{id:edit==='new'?'':edit,stage:g(0)||'General',ko:g(1),en:g(2),alt:g(3),tip:g(4)});edit=null;draw()}
 async function ret(j){const p=D.phrases[j];await api('/api/retire',{id:p.id,on:!p.retired});draw()}
 async function del(j){const p=D.phrases[j];if(!confirm('Delete "'+p.ko+'" permanently? Retire hides it but keeps your progress.'))return;await api('/api/delete',{id:p.id});draw()}
-const setGoal=n=>setX({goal:+n});
-function sheetHtml(){return `<div class="back" onclick="sheet=false;draw()"></div><div class="sheet" role="dialog" aria-label="Settings"><div class="row2"><b>Settings</b><button onclick="sheet=false;draw()">Done</button></div>
+function sheetHtml(){const bk=X().bk,age=bk?D.today-bk:null;return `<div class="back" onclick="sheet=false;draw()"></div><div class="sheet" role="dialog" aria-label="Settings"><div class="row2"><b>Settings</b><button onclick="sheet=false;draw()">Done</button></div>
  <label class="chk"><input type="checkbox" ${showRom()?'checked':''} onchange="setX({rom:this.checked})">Show sounds (romanization)</label>
  <label class="chk"><input type="checkbox" ${showEn()?'checked':''} onchange="setX({eng:this.checked})">Show English in chat and scenes</label>
- <p class="mut sm" style="margin:10px 0 0">Daily goal</p><div class="seg">${[5,10,15,20].map(n=>`<button class="${goal()==n?'on':''}" onclick="setGoal(${n})">${n}</button>`).join('')}</div>
- <div class="act" style="padding:4px 0"><button onclick="sheet=false;tab='manage';draw()">Edit phrases</button></div>
- <p class="mut sm" style="margin:10px 0 0">Backup (progress lives on this phone only)</p><div class="act" style="padding:4px 0"><button onclick="krBackup()">Copy backup</button><button onclick="krRestore()">Restore</button></div><p class="mut sm">Version 746a114</p></div>`}
-const hdr=()=>(tab=='home'?'<h1>식당 한국어</h1>':'<button onclick="goHome()" aria-label="Back to lessons">‹ Back</button>')+`<span class="sp"></span><span class="mut sm">${D.meta.n} of ${goal()} today${D.meta.streak>1?' · 🔥 '+D.meta.streak:''}</span><button aria-label="Settings" onclick="sheet=true;draw()">⚙</button>`;
+ <div class="act" style="padding:8px 0 4px"><button onclick="sheet=false;tab='manage';draw()">Edit phrases</button></div>
+ <p class="mut sm" style="margin:10px 0 4px">Backup · last: ${bk?(age==0?'today':age+' days ago'):'never'}</p><div class="act" style="padding:4px 0"><button onclick="krBackupFile()">Save to Files</button><button onclick="krBackup()">Copy</button></div>
+ <div class="act" style="padding:4px 0"><button onclick="krRestore()">Paste to restore</button><label class="fbtn">Restore from file<input type="file" accept=".json,application/json" hidden onchange="krRestoreFile(this)"></label></div><p class="mut sm">Version ddfac41</p></div>`}
+const hdr=()=>(tab=='home'?'<h1>식당 한국어</h1>':'<button onclick="goHome()" aria-label="Back to lessons">‹ Back</button>')+`<span class="sp"></span>${D.meta.streak>0?`<span class="mut sm">🔥 ${D.meta.streak} day${D.meta.streak==1?'':'s'}</span>`:''}<button aria-label="Settings" onclick="sheet=true;draw()">⚙</button>`;
 const VIEWS={home,practice,dinner:dinnerView,quiz:quizView,chat:chatView,manage};
 function draw(){if(tab!='chat'&&ch)ch=null;$('hd').innerHTML=hdr();$('m').innerHTML=VIEWS[tab]();$('sh').innerHTML=sheet?sheetHtml():''}
+function showUpdate(){const u=$('up');if(u)u.innerHTML='<div class="upd"><span>A new version is ready.</span><button class="p" onclick="location.reload()">Refresh</button></div>'}
 async function load(){await api('/api/data');draw()}
 load();
-</script><script>document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D)api('/api/data').then(()=>{if(tab!='chat'&&tab!='dinner')draw()})})</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
+</script><script>document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D)api('/api/data').then(()=>{if(tab!='chat'&&tab!='dinner')draw()})})</script><script>if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)showUpdate()});addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
